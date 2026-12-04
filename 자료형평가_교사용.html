@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고등학교 정보 — 자료형 이해 및 프로그래밍 평가 (교사용 채점·피드백)</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-code: #0f172a;
+    --text-code: #f8fafc;
+    --text-main: #0f172a;
+    --text-sub: #334155;
+    --text-muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-text: #92400e;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #b91c1c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --ok-text: #065f46;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  /* 상단 헤더 및 실시간 점수 요약 바 */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+  }
+
+  .top-header-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-area {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-badge {
+    font-size: 12px;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .score-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .score-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .score-chip strong {
+    font-size: 16px;
+    color: #fde047;
+  }
+
+  .score-chip.total-chip {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+  }
+
+  .score-chip.total-chip strong {
+    font-size: 18px;
+    color: #ffffff;
+  }
+
+  .grading-progress {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #334155;
+    color: #e2e8f0;
+    font-weight: 700;
+  }
+
+  .grading-progress.complete {
+    background: #059669;
+    color: #ffffff;
+  }
+
+  /* 메인 래퍼 */
+  .page-wrap {
+    max-width: 1480px;
+    margin: 18px auto 50px;
+    padding: 0 22px;
+  }
+
+  /* 실시간 제출함 */
+  .inbox-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+
+  .inbox-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .inbox-header h2 {
+    margin: 0;
+    font-size: 16.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .manual-notice {
+    font-size: 13px;
+    color: var(--teal);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    transition: all 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--bg-subtle);
+    border-color: #94a3b8;
+  }
+
+  .btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn.primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn.teal {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+
+  .btn.teal:hover {
+    background: #115e59;
+  }
+
+  .inbox-select {
+    min-width: 0;
+    max-width: 100%;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-family: inherit;
+    background: #ffffff;
+  }
+
+  .inbox-card .delete-response {
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+  }
+
+  .inbox-card .delete-response:hover:not(:disabled) {
+    background: var(--danger-bg);
+  }
+
+  .inbox-card .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  #inboxStatus {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .status-alert {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .status-alert.show {
+    display: block;
+  }
+
+  .status-alert.ok {
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .status-alert.err {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  /* 좌·우 2단 워크스페이스 (PC 및 태블릿 가로 최적화) */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .panel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 22px;
+  }
+
+  .left-sticky {
+    position: sticky;
+    top: 74px;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
+
+  .panel-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--bg-page);
+  }
+
+  .panel-title-row h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  /* 좌측: 학생 응답 표시 */
+  .student-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .meta-cell .m-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+    display: block;
+  }
+
+  .meta-cell .m-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .resp-block {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+  }
+
+  .resp-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .resp-q-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--primary);
+  }
+
+  .resp-meta-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .resp-sub-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin: 10px 0 5px;
+  }
+
+  .resp-sub-label:first-of-type {
+    margin-top: 0;
+  }
+
+  .resp-content {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    font-size: 14.5px;
+    color: var(--text-main);
+  }
+
+  .resp-content.code-view {
+    background: var(--bg-code);
+    color: var(--text-code);
+    font-family: Consolas, "D2Coding", "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  .empty-resp {
+    display: inline-block;
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "Malgun Gothic", sans-serif;
+  }
+
+  .selfcheck-view-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+
+  .selfcheck-view-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+
+  .sc-badge {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .sc-badge.yes {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--ok-border);
+  }
+
+  .sc-badge.no {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* 대안 답안·수준별 예시 답안 접기/펼치기 */
+  .ref-guide-details {
+    margin-top: 16px;
+    border: 1.5px solid var(--primary-border);
+    border-radius: var(--radius-md);
+    background: #f8fbff;
+    overflow: hidden;
+  }
+
+  .ref-guide-details summary {
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--primary);
+    cursor: pointer;
+    background: var(--primary-soft);
+    user-select: none;
+  }
+
+  .ref-guide-body {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ref-section {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .ref-section h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+
+  .ref-code {
+    background: #1e293b;
+    color: #f8fafc;
+    font-family: Consolas, "D2Coding", monospace;
+    font-size: 12.5px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    margin: 6px 0;
+  }
+
+  .level-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .level-table th,
+  .level-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .level-table th {
+    background: var(--bg-subtle);
+    width: 72px;
+    font-weight: 700;
+  }
+
+  /* 우측: 요소별 수동 채점 카드 */
+  .rubric-group-label {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+    background: var(--bg-page);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    margin: 14px 0 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .rubric-group-label:first-of-type {
+    margin-top: 0;
+  }
+
+  .criterion-card {
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    transition: border-color 0.15s;
+  }
+
+  .criterion-card.scored {
+    border-color: #93c5fd;
+    background: #fcfdff;
+  }
+
+  .crit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .crit-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text-main);
+  }
+
+  .crit-current-score {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+
+  .crit-current-score.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+
+  .crit-desc {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    background: var(--bg-subtle);
+    border-left: 3px solid #94a3b8;
+    padding: 8px 11px;
+    border-radius: 0 5px 5px 0;
+    margin-bottom: 10px;
+  }
+
+  .score-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .score-btn {
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .score-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .score-btn.selected-full {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  .score-btn.selected-partial {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
+  .score-btn.selected-zero {
+    background: #475569;
+    border-color: #475569;
+    color: #ffffff;
+  }
+
+  .crit-comment-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-family: inherit;
+  }
+
+  .crit-comment-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* 종합 피드백 및 빠른 삽입 */
+  .feedback-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px solid var(--bg-page);
+  }
+
+  .feedback-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .quick-chips-label {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .chip-btn {
+    border: 1px solid var(--primary-border);
+    background: var(--primary-soft);
+    color: #1e40af;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .chip-btn:hover {
+    background: #dbeafe;
+  }
+
+  .chip-btn.retry-chip {
+    border-color: var(--teal-border);
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .chip-btn.retry-chip:hover {
+    background: #ccfbf1;
+  }
+
+  .overall-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+
+  .overall-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* 내보내기 및 누적 관리 */
+  .export-bar {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .batch-card {
+    margin-top: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .batch-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .batch-header h3 {
+    margin: 0;
+    font-size: 15.5px;
+  }
+
+  .batch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .batch-table th,
+  .batch-table td {
+    border: 1px solid var(--border-light);
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .batch-table th {
+    background: var(--bg-subtle);
+    font-weight: 700;
+  }
+
+  /* 인쇄 전용 피드백 리포트 */
+  .print-only-report {
+    display: none;
+  }
+
+  @media (max-width: 1020px) {
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+    .left-sticky {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      font-size: 10.5pt;
+    }
+    .top-header,
+    .inbox-card,
+    .workspace-grid,
+    .batch-card {
+      display: none !important;
+    }
+    .page-wrap {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .print-only-report {
+      display: block !important;
+    }
+    .print-title-box {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .print-title-box h1 {
+      margin: 0 0 4px;
+      font-size: 16pt;
+    }
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+    .print-table th,
+    .print-table td {
+      border: 1px solid #64748b;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .print-table th {
+      background: #f1f5f9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-weight: 700;
+    }
+    .print-pre {
+      white-space: pre-wrap;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      margin: 0;
+      font-size: 9.5pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 고정 채점 요약 헤더 -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-area">
+        <span class="brand-badge">교사용 채점·피드백 도구 · 2022 개정 교육과정 [12정03-04]</span>
+        <h1 class="brand-title">고등학교 정보 — 자료형 이해 및 프로그래밍 평가</h1>
+      </div>
+
+      <div class="score-summary-bar" aria-live="polite">
+        <span class="grading-progress" id="gradingProgressBadge">채점 진행: 0 / 7 요소</span>
+        <div class="score-chip">객관식 소계 <strong id="mcSubtotal">0</strong> / 3점</div>
+        <div class="score-chip">서술형 소계 <strong id="essaySubtotal">0</strong> / 7점</div>
+        <div class="score-chip total-chip">총점 <strong id="grandTotal">0</strong> / 10점</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="inbox-card" aria-labelledby="inboxTitle">
+      <div class="inbox-header">
+        <h2 id="inboxTitle">📥 실시간 제출함</h2>
+        <span class="manual-notice">※ 수동 채점 원칙 적용: 응답을 불러온 뒤 교사가 채점기준을 확인하여 각 요소 점수를 직접 확정합니다.</span>
+      </div>
+
+      <div id="inboxActions" hidden>
+        <div class="btn-row">
+          <select class="inbox-select" id="inboxSelect" aria-label="받은 응답 선택">
+            <option value="">받은 응답 선택</option>
+          </select>
+          <button type="button" class="btn primary" id="loadInboxBtn" disabled>선택한 응답 불러오기</button>
+          <button type="button" class="btn delete-response" id="deleteInboxBtn" disabled>선택한 응답 삭제</button>
+        </div>
+      </div>
+      <p id="inboxStatus" role="status">평가 서버에서 교사용 화면을 열면 받은 응답을 확인할 수 있습니다.</p>
+      <div class="status-alert" id="importAlert" role="status"></div>
+    </section>
+
+    <!-- 좌·우 2단 채점 워크스페이스 -->
+    <div class="workspace-grid">
+
+      <!-- 좌측 패널: 학생 응답 및 대안·예시 답안 참고 -->
+      <section class="panel-card left-sticky" aria-label="학생 응답 확인 패널">
+        <div class="panel-title-row">
+          <h2>📄 학생 제출 응답</h2>
+          <span id="loadedStateBadge" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">불러온 응답 없음</span>
+        </div>
+
+        <div class="student-meta-grid">
+          <div class="meta-cell">
+            <span class="m-label">학번</span>
+            <span class="m-val" id="viewStudentId">-</span>
+          </div>
+          <div class="meta-cell">
+            <span class="m-label">이름</span>
+            <span class="m-val" id="viewStudentName">-</span>
+          </div>
+          <div class="meta-cell">
+            <span class="m-label">제출 정리 시각</span>
+            <span class="m-val" id="viewSubmittedAt" style="font-size:13.5px;">-</span>
+          </div>
+          <div class="meta-cell">
+            <span class="m-label">타이머 기록</span>
+            <span class="m-val" id="viewTimerInfo" style="font-size:13.5px;">-</span>
+          </div>
+        </div>
+
+        <!-- 문항 1 응답 -->
+        <div class="resp-block">
+          <div class="resp-block-head">
+            <span class="resp-q-title">문항 1 (객관식 · 1점)</span>
+            <span class="resp-meta-tag">&lt;class 'str'&gt; 출력 변수 고르기</span>
+          </div>
+          <div class="resp-content" id="viewQ1"><span class="empty-resp">미불러옴</span></div>
+        </div>
+
+        <!-- 문항 2 응답 -->
+        <div class="resp-block">
+          <div class="resp-block-head">
+            <span class="resp-q-title">문항 2 (객관식 · 2점)</span>
+            <span class="resp-meta-tag">산술·비교·논리 연산 출력 결과</span>
+          </div>
+          <div class="resp-content" id="viewQ2"><span class="empty-resp">미불러옴</span></div>
+        </div>
+
+        <!-- 문항 3 응답 -->
+        <div class="resp-block">
+          <div class="resp-block-head">
+            <span class="resp-q-title">문항 3 (서술형 · 3점)</span>
+            <span class="resp-meta-tag" id="viewQ3CharMeta">오류 원인 글자 수: 0자</span>
+          </div>
+          <div class="resp-sub-label">(1) 오류 발생 원인 서술</div>
+          <div class="resp-content" id="viewQ3_1"><span class="empty-resp">미불러옴</span></div>
+          <div class="resp-sub-label">(2) 수정한 파이썬 코드</div>
+          <div class="resp-content code-view" id="viewQ3_2"><span class="empty-resp">미불러옴</span></div>
+        </div>
+
+        <!-- 문항 4 응답 -->
+        <div class="resp-block">
+          <div class="resp-block-head">
+            <span class="resp-q-title">문항 4 (서술형 · 4점)</span>
+            <span class="resp-meta-tag" id="viewQ4CharMeta">이유 서술 글자 수: 0자</span>
+          </div>
+          <div class="resp-sub-label">(1) 파이썬 프로그램 코드</div>
+          <div class="resp-content code-view" id="viewQ4_1"><span class="empty-resp">미불러옴</span></div>
+          <div class="resp-sub-label">(2) 자료형 선택 이유 서술 (3가지 이상)</div>
+          <div class="resp-content" id="viewQ4_2"><span class="empty-resp">미불러옴</span></div>
+        </div>
+
+        <!-- 학생 자기점검 체크 현황 -->
+        <div class="resp-block">
+          <div class="resp-block-head">
+            <span class="resp-q-title">학생 제출 전 루브릭 자기점검 (점수 미반영)</span>
+            <span class="resp-meta-tag" id="viewScSummary">0 / 5 체크</span>
+          </div>
+          <ul class="selfcheck-view-list">
+            <li><span class="sc-badge no" id="viewSc1">미체크</span><span>1. 문항 3(1): 자료형 명칭(int, str 등)과 연산 특성 1~2문장 서술</span></li>
+            <li><span class="sc-badge no" id="viewSc2">미체크</span><span>2. 문항 3(2): 변수 활용 계산 및 1인당 금액 정수형(3500) 출력</span></li>
+            <li><span class="sc-badge no" id="viewSc3">미체크</span><span>3. 문항 4(1): 변수명 작성 규칙 준수 및 5개 데이터 저장</span></li>
+            <li><span class="sc-badge no" id="viewSc4">미체크</span><span>4. 문항 4(1): 할인 금액(int), 최종 매출액(int), 목표 달성 여부(>=, bool) 출력</span></li>
+            <li><span class="sc-badge no" id="viewSc5">미체크</span><span>5. 문항 4(2): 사용한 자료형 3가지 이상 각각 한 문장씩 이유 서술</span></li>
+          </ul>
+        </div>
+
+        <!-- 대안 답안·수준별 예시 답안 참고 접기/펼치기 패널 -->
+        <details class="ref-guide-details">
+          <summary>📚 대안 답안 · 수준별 예시 답안 참고 가이드 (접기/펼치기)</summary>
+          <div class="ref-guide-body">
+            <div class="ref-section">
+              <h4>문항 1 · 문항 2 정답 및 핵심 해설</h4>
+              <div>• <strong>문항 1 정답: ④ (c, e)</strong> — 작은따옴표(<code>'2026'</code>)와 큰따옴표(<code>"False"</code>)로 감싼 값은 문자열형(<code>str</code>)이다. (<code>a</code>: <code>int</code>, <code>b</code>: <code>float</code>, <code>d</code>: <code>bool</code>)</div>
+              <div style="margin-top:4px;">• <strong>문항 2 정답: ② (3 3 False)</strong> — <code>15 // 4</code>는 몫 <code>3</code>, <code>15 % 4</code>는 나머지 <code>3</code>, <code>(15 / 4 == 3.75)</code>는 <code>True</code>이나 <code>(4 &gt; 5)</code>가 <code>False</code>이므로 <code>and</code> 결과는 <code>False</code>이다.</div>
+            </div>
+
+            <div class="ref-section">
+              <h4>문항 3 모범 답안 · 인정 대안 답안 · 수준별 예시</h4>
+              <div><strong>(1) 모범 서술:</strong> <code>milk</code>가 문자열형(<code>str</code>)이어서 <code>milk * 2</code>는 문자열 반복(<code>'12501250'</code>)이 되며, 정수형(<code>int</code>)인 <code>bread * 3</code>(<code>4500</code>)과 덧셈(<code>+</code>) 연산을 수행할 수 없어 <code>TypeError</code>가 발생한다.</div>
+              <div style="margin-top:6px;"><strong>(2) 모범 수정 코드 및 대안 답안:</strong></div>
+              <div class="ref-code"># [모범 답안 A] 변수 선언부 수정 + 몫 연산자(//) 사용
+bread = 1500
+milk = 1250
+people = 2
+total = bread * 3 + milk * 2
+per_person = total // people
+print('총 금액:', total)
+print('1인당 금액:', per_person)
+
+# [인정 대안 B] int() 형변환 함수 활용
+bread = 1500
+milk = '1250'
+people = 2
+total = bread * 3 + int(milk) * 2
+per_person = int(total / people)
+print('총 금액:', total)
+print('1인당 금액:', per_person)</div>
+              <table class="level-table">
+                <tbody>
+                  <tr><th>상 (3점)</th><td>문자열 반복과 정수의 덧셈 불가(TypeError) 원인을 정확히 서술하고, <code>milk</code> 정수화 및 <code>per_person</code> 정수 나눗셈을 모두 바르게 수정함.</td></tr>
+                  <tr><th>중 (1~2점)</th><td>오류 원인은 미흡하나 코드 2가지 수정 요소를 완성했거나(2점), <code>milk</code> 정수 변환만 하고 <code>total / people</code>을 그대로 두어 <code>3500.0</code>이 출력되는 경우 등 일부 요소만 충족함.</td></tr>
+                  <tr><th>하 (0점)</th><td>단순히 "따옴표 때문"이라고만 적고 연산 특성을 설명하지 못하며, 결과값(<code>7000</code>, <code>3500</code>)을 변수 계산 없이 직접 대입하여 출력함.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ref-section">
+              <h4>문항 4 모범 답안 · 인정 대안 답안 · 수준별 예시</h4>
+              <div><strong>(1) 모범 코드 (실수형 할인율 0.15 활용) 및 대안 코드 (정수형 할인율 15 활용):</strong></div>
+              <div class="ref-code"># [모범 답안 A] 할인율을 float(0.15)로 선언한 풀이
+drink_name = '에이드'
+price = 2500
+count = 16
+discount_rate = 0.15
+goal_sales = 30000
+
+discount_amount = int(price * count * discount_rate)
+final_sales = price * count - discount_amount
+is_achieved = final_sales &gt;= goal_sales
+
+print(discount_amount)
+print(final_sales)
+print(is_achieved)
+
+# [인정 대안 B] 할인율을 int(15) 및 한글 변수명으로 선언한 풀이
+음료이름 = '에이드'
+가격 = 2500
+판매수량 = 16
+할인율 = 15
+목표매출액 = 30000
+
+할인금액 = 가격 * 판매수량 * 할인율 // 100
+최종매출액 = 가격 * 판매수량 - 할인금액
+목표달성 = 최종매출액 &gt;= 목표매출액
+print(할인금액, 최종매출액, 목표달성)</div>
+              <div><strong>(2) 자료형 선택 근거 예시:</strong></div>
+              <div>• <strong>문자열형(str):</strong> 음료 이름('에이드')은 계산하지 않는 문자 데이터이므로 문자열형이 적합하다.<br>
+              • <strong>정수형(int):</strong> 가격, 판매 수량, 목표 매출액은 소수점이 없는 정수로 산술 연산을 해야 하므로 정수형이 적합하다.<br>
+              • <strong>실수형(float):</strong> 할인율(0.15)은 소수점을 포함한 비율 값을 정확히 표현하고 곱셈 연산에 활용해야 하므로 실수형이 적합하다.<br>
+              • <strong>부울형(bool):</strong> 목표 매출 달성 여부는 조건 비교(<code>&gt;=</code>)에 따라 참(<code>True</code>) 또는 거짓(<code>False</code>) 두 가지 상태로만 판단하므로 부울형이 적합하다.</div>
+              <table class="level-table">
+                <tbody>
+                  <tr><th>상 (4점)</th><td>5개 변수 선언, 정수형 할인금액(6000)·최종매출액(34000)·부울형 달성여부(True, <code>&gt;=</code>) 계산·출력, 3가지 이상 자료형 선택 이유를 모두 정확히 작성함.</td></tr>
+                  <tr><th>중 (2~3점)</th><td>할인 금액이 <code>6000.0</code>(실수형)으로 출력되거나 비교 연산자를 <code>&gt;</code>로 작성하는 등 일부 출력 조건에서 감점 요인이 있거나 자료형 근거를 2가지만 서술함.</td></tr>
+                  <tr><th>하 (0~1점)</th><td>변수 선언만 일부 수행하고 연산식을 완성하지 못했거나, 결과값(<code>6000</code>, <code>34000</code>, <code>True</code>)을 직접 출력함.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 우측 패널: 요소별 수동 채점 및 피드백 작성 -->
+      <section class="panel-card" aria-label="수동 채점 및 피드백 패널">
+        <div class="panel-title-row">
+          <h2>✏️ 요소별 수동 채점 및 피드백</h2>
+          <span style="font-size:13px;color:var(--text-muted);font-weight:700;">버튼을 눌러 점수를 직접 확정하세요</span>
+        </div>
+
+        <div class="rubric-group-label">
+          <span>객관식 영역 (문항 1 ~ 2)</span>
+          <span>소계: <strong id="mcGroupLabelScore">0</strong> / 3점</span>
+        </div>
+
+        <!-- 1-1 -->
+        <div class="criterion-card" id="card_c1_1">
+          <div class="crit-top">
+            <span class="crit-title">1-1. 자료형 구분 (1점)</span>
+            <span class="crit-current-score" id="badge_c1_1">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>정답: ④ (c, e)</strong> — 따옴표로 감싼 <code>'2026'</code>과 <code>"False"</code>가 문자열형(<code>str</code>)임을 구분했는지 확인
+          </div>
+          <div class="score-btn-group" data-crit="c1_1">
+            <button type="button" class="score-btn" data-score="1" data-status="1점" data-style="full">1점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점(오답)" data-style="zero">0점(오답)</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점(무응답)" data-style="zero">0점(무응답)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c1_1" placeholder="1-1 요소별 코멘트 (선택 입력)">
+        </div>
+
+        <!-- 2-1 -->
+        <div class="criterion-card" id="card_c2_1">
+          <div class="crit-top">
+            <span class="crit-title">2-1. 연산 결과 이해 (2점)</span>
+            <span class="crit-current-score" id="badge_c2_1">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>정답: ② (3 3 False)</strong> — 정수 몫(<code>//</code>), 나머지(<code>%</code>), 실수 나눗셈(<code>/</code>) 및 비교·논리 연산(<code>and</code>) 결과 확인
+          </div>
+          <div class="score-btn-group" data-crit="c2_1">
+            <button type="button" class="score-btn" data-score="2" data-status="2점" data-style="full">2점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점(오답)" data-style="zero">0점(오답)</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점(무응답)" data-style="zero">0점(무응답)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c2_1" placeholder="2-1 요소별 코멘트 (선택 입력)">
+        </div>
+
+        <div class="rubric-group-label">
+          <span>서술형 영역 (문항 3 ~ 4)</span>
+          <span>소계: <strong id="essayGroupLabelScore">0</strong> / 7점</span>
+        </div>
+
+        <!-- 3-1 -->
+        <div class="criterion-card" id="card_c3_1">
+          <div class="crit-top">
+            <span class="crit-title">3-1. 오류 원인 분석 (1점)</span>
+            <span class="crit-current-score" id="badge_c3_1">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>채점기준:</strong> <code>milk</code>가 문자열형(<code>str</code>)이라 <code>milk * 2</code>가 문자열 반복(<code>'12501250'</code>)이 되고, 정수형(<code>int</code>)인 <code>bread * 3</code>과 덧셈(<code>+</code>)이 불가능해 <code>TypeError</code>가 발생함을 서술
+          </div>
+          <div class="score-btn-group" data-crit="c3_1">
+            <button type="button" class="score-btn" data-score="1" data-status="1점" data-style="full">1점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점" data-style="zero">0점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="무응답(0점)" data-style="zero">무응답(0점)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c3_1" placeholder="3-1 요소별 코멘트 (선택 입력)">
+        </div>
+
+        <!-- 3-2 -->
+        <div class="criterion-card" id="card_c3_2">
+          <div class="crit-top">
+            <span class="crit-title">3-2. 코드 수정의 정확성 (2점)</span>
+            <span class="crit-current-score" id="badge_c3_2">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>채점기준:</strong> (a) <code>milk</code> 정수형 변환(<code>milk = 1250</code> 또는 <code>int(milk) * 2</code>, 1점) + (b) 정수 나눗셈(<code>total // people</code> 또는 <code>int(total / people)</code>, 1점). 미완성 답안도 완성한 요소를 독립 채점.
+          </div>
+          <div class="score-btn-group" data-crit="c3_2">
+            <button type="button" class="score-btn" data-score="2" data-status="2점" data-style="full">2점</button>
+            <button type="button" class="score-btn" data-score="1" data-status="1점(부분)" data-style="partial">1점(부분)</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점" data-style="zero">0점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="무응답(0점)" data-style="zero">무응답(0점)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c3_2" placeholder="3-2 요소별 코멘트 (예: milk 형변환은 완료했으나 // 대신 / 사용)">
+        </div>
+
+        <!-- 4-1 -->
+        <div class="criterion-card" id="card_c4_1">
+          <div class="crit-top">
+            <span class="crit-title">4-1. 변수 선언 및 자료형 선택 (1점)</span>
+            <span class="crit-current-score" id="badge_c4_1">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>채점기준:</strong> 변수명 작성 규칙 준수 및 5개 데이터 적합한 자료형 선언 (할인율 <code>float 0.15</code> 또는 <code>int 15</code> 모두 인정, 한글/영문 변수명 인정)
+          </div>
+          <div class="score-btn-group" data-crit="c4_1">
+            <button type="button" class="score-btn" data-score="1" data-status="1점" data-style="full">1점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점" data-style="zero">0점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="무응답(0점)" data-style="zero">무응답(0점)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c4_1" placeholder="4-1 요소별 코멘트 (선택 입력)">
+        </div>
+
+        <!-- 4-2 -->
+        <div class="criterion-card" id="card_c4_2">
+          <div class="crit-top">
+            <span class="crit-title">4-2. 연산 및 출력 코드 정확성 (2점)</span>
+            <span class="crit-current-score" id="badge_c4_2">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>채점기준:</strong> 주어진 변수를 사용해 계산한 출력 3개(할인 금액 <code>6000</code> <code>int</code>, 최종 매출액 <code>34000</code> <code>int</code>, 목표 달성 여부 <code>True</code> <code>bool</code>, 이상 <code>&gt;=</code> 기준) 중 값과 자료형이 모두 맞는 출력이 3개면 2점, 1~2개면 1점, 0개·실행 불가·무응답이면 0점.
+          </div>
+          <div class="score-btn-group" data-crit="c4_2">
+            <button type="button" class="score-btn" data-score="2" data-status="2점" data-style="full">2점</button>
+            <button type="button" class="score-btn" data-score="1" data-status="1점(부분)" data-style="partial">1점(부분)</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점" data-style="zero">0점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="무응답(0점)" data-style="zero">무응답(0점)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c4_2" placeholder="4-2 요소별 코멘트 (예: 할인 금액 실수형 6000.0 출력으로 부분점수)">
+        </div>
+
+        <!-- 4-3 -->
+        <div class="criterion-card" id="card_c4_3">
+          <div class="crit-top">
+            <span class="crit-title">4-3. 자료형 선택 근거 서술 (1점)</span>
+            <span class="crit-current-score" id="badge_c4_3">미채점</span>
+          </div>
+          <div class="crit-desc">
+            <strong>채점기준:</strong> 사용한 자료형 중 3가지 이상에 대해 데이터 특성과 연결해 한 문장씩 정확히 서술 (할인율 <code>int</code> 풀이 시 <code>str</code>, <code>int</code>, <code>bool</code> 3가지 기준)
+          </div>
+          <div class="score-btn-group" data-crit="c4_3">
+            <button type="button" class="score-btn" data-score="1" data-status="1점" data-style="full">1점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="0점" data-style="zero">0점</button>
+            <button type="button" class="score-btn" data-score="0" data-status="무응답(0점)" data-style="zero">무응답(0점)</button>
+          </div>
+          <input type="text" class="crit-comment-input" id="comment_c4_3" placeholder="4-3 요소별 코멘트 (선택 입력)">
+        </div>
+
+        <!-- 종합 피드백 입력 및 빠른 삽입 -->
+        <div class="feedback-box">
+          <h3>💬 개별 종합 한 줄 피드백</h3>
+          <span class="quick-chips-label">자주 쓰는 피드백 문구 빠른 삽입 (클릭 시 아래 입력창에 추가):</span>
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" data-phrase="자료형의 개념과 연산자 특성을 정확히 이해하고 파이썬 코드로 완성도 높게 구현했습니다.">🌟 우수 성취 격려</button>
+            <button type="button" class="chip-btn" data-phrase="따옴표로 감싼 숫자는 문자열형(str)이 되어 곱셈(*) 시 문자열이 반복되고 숫자형과 덧셈(+)할 수 없음을 꼭 기억하세요.">🔍 str·int 연산 구분</button>
+            <button type="button" class="chip-btn" data-phrase="일반 나눗셈(/)의 결과는 항상 실수형(float)이므로 정수 결과가 필요할 때는 몫 연산자(//)나 int() 함수를 활용해 보세요.">🔢 정수 나눗셈(//, int) 보완</button>
+            <button type="button" class="chip-btn" data-phrase="'이상' 조건은 비교 연산자 >=로 표현해야 경계값(30000원)에서도 정확한 부울형(bool) 결과를 얻을 수 있습니다.">⚖️ 비교 연산자(&gt;=) 점검</button>
+            <button type="button" class="chip-btn" data-phrase="각 데이터의 성격(문자, 소수점 없는 수, 비율, 참/거짓)을 생각하며 자료형 선택 이유를 한 문장씩 연결해 보세요.">📝 자료형 근거 서술 보완</button>
+            <button type="button" class="chip-btn retry-chip" data-phrase="[수정본 재도전 안내] 채점 피드백을 바탕으로 오류 원인과 코드를 스스로 수정한 뒤, 수정본 답안을 작성해 재도전 과제로 다시 제출해 보세요!">🔄 수행 후 수정본 재도전 안내</button>
+          </div>
+
+          <textarea id="overallFeedback" class="overall-textarea" placeholder="학생에게 전달할 개별 종합 피드백 및 보완·재도전 안내를 입력하세요."></textarea>
+        </div>
+
+        <!-- 결과 저장 및 인쇄 바 -->
+        <div class="export-bar">
+          <div class="btn-row">
+            <button type="button" class="btn teal" id="saveToBatchBtn">+ 학급 채점 목록에 추가/갱신</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="printResultBtn">채점 결과 인쇄 / PDF</button>
+            <button type="button" class="btn primary" id="downloadTxtBtn">채점 결과(.txt) 다운로드</button>
+            <button type="button" class="btn primary" id="downloadCsvBtn">채점 결과(.csv) 다운로드</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 학급 누적 채점 목록 (다수 학생 연속 채점 시 일괄 CSV 저장 지원) -->
+    <section class="batch-card" aria-label="학급 누적 채점 목록">
+      <div class="batch-header">
+        <h3>📊 학급 누적 채점 기록 (<span id="batchCount">0</span>명)</h3>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="downloadBatchCsvBtn">누적 전체(.csv) 다운로드</button>
+          <button type="button" class="btn" id="clearBatchBtn">누적 목록 비우기</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="batch-table">
+          <thead>
+            <tr>
+              <th>학번</th>
+              <th>이름</th>
+              <th>1-1(1)</th>
+              <th>2-1(2)</th>
+              <th>3-1(1)</th>
+              <th>3-2(2)</th>
+              <th>4-1(1)</th>
+              <th>4-2(2)</th>
+              <th>4-3(1)</th>
+              <th>객관식(/3)</th>
+              <th>서술형(/7)</th>
+              <th>총점(/10)</th>
+              <th>종합 피드백 요약</th>
+            </tr>
+          </thead>
+          <tbody id="batchTableBody">
+            <tr>
+              <td colspan="13" style="color:var(--text-muted);">채점 완료 후 [+ 학급 채점 목록에 추가/갱신]을 누르면 여러 학생의 결과를 한 번에 모아서 CSV로 내려받을 수 있습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 인쇄 전용 리포트 영역 -->
+    <section class="print-only-report" id="printReportArea">
+      <div class="print-title-box">
+        <h1>고등학교 정보 — 자료형 이해 및 프로그래밍 평가 채점 결과표</h1>
+        <div>단원: Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형 [12정03-04]</div>
+      </div>
+
+      <table class="print-table">
+        <tbody>
+          <tr>
+            <th style="width:15%;">학번</th>
+            <td style="width:35%;" id="prtStudentId"></td>
+            <th style="width:15%;">이름</th>
+            <td style="width:35%;" id="prtStudentName"></td>
+          </tr>
+          <tr>
+            <th>객관식 소계</th>
+            <td id="prtMcScore"></td>
+            <th>서술형 소계</th>
+            <td id="prtEssayScore"></td>
+          </tr>
+          <tr>
+            <th>최종 총점</th>
+            <td colspan="3" style="font-weight:800;font-size:12pt;" id="prtTotalScore"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:12px 0 6px;">1. 요소별 채점 결과 및 코멘트</h3>
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">채점 요소 (배점)</th>
+            <th style="width:18%;">득점 / 판정</th>
+            <th>교사 코멘트</th>
+          </tr>
+        </thead>
+        <tbody id="prtCriteriaBody"></tbody>
+      </table>
+
+      <h3 style="margin:12px 0 6px;">2. 종합 피드백</h3>
+      <table class="print-table">
+        <tbody>
+          <tr>
+            <td id="prtOverallFeedback" style="white-space:pre-wrap;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:12px 0 6px;">3. 학생 제출 답안 기록</h3>
+      <table class="print-table">
+        <tbody>
+          <tr>
+            <th style="width:22%;">문항 1 · 문항 2</th>
+            <td id="prtQ1Q2"></td>
+          </tr>
+          <tr>
+            <th>문항 3-(1) 오류 원인</th>
+            <td><pre class="print-pre" id="prtQ3_1"></pre></td>
+          </tr>
+          <tr>
+            <th>문항 3-(2) 수정 코드</th>
+            <td><pre class="print-pre" id="prtQ3_2"></pre></td>
+          </tr>
+          <tr>
+            <th>문항 4-(1) 프로그램 코드</th>
+            <td><pre class="print-pre" id="prtQ4_1"></pre></td>
+          </tr>
+          <tr>
+            <th>문항 4-(2) 선택 근거</th>
+            <td><pre class="print-pre" id="prtQ4_2"></pre></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  var Q1_LABELS = {
+    "1": "① a, b",
+    "2": "② b, d",
+    "3": "③ c, d",
+    "4": "④ c, e",
+    "5": "⑤ d, e"
+  };
+
+  var Q2_LABELS = {
+    "1": "① 3 3 True",
+    "2": "② 3 3 False",
+    "3": "③ 3.75 3 False",
+    "4": "④ 3.75 3 True",
+    "5": "⑤ 4 3 False"
+  };
+
+  var CRITERIA_META = [
+    { key: "c1_1", label: "1-1 자료형 구분", max: 1, group: "mc" },
+    { key: "c2_1", label: "2-1 연산 결과 이해", max: 2, group: "mc" },
+    { key: "c3_1", label: "3-1 오류 원인 분석", max: 1, group: "essay" },
+    { key: "c3_2", label: "3-2 코드 수정의 정확성", max: 2, group: "essay" },
+    { key: "c4_1", label: "4-1 변수 선언 및 자료형 선택", max: 1, group: "essay" },
+    { key: "c4_2", label: "4-2 연산 및 출력 코드 정확성", max: 2, group: "essay" },
+    { key: "c4_3", label: "4-3 자료형 선택 근거 서술", max: 1, group: "essay" }
+  ];
+
+  var currentPayload = null;
+  var currentInboxNumber = null;
+  var gradingState = createEmptyGradingState();
+  var batchRecords = [];
+
+  function createEmptyGradingState() {
+    return {
+      c1_1: { score: null, status: "" },
+      c2_1: { score: null, status: "" },
+      c3_1: { score: null, status: "" },
+      c3_2: { score: null, status: "" },
+      c4_1: { score: null, status: "" },
+      c4_2: { score: null, status: "" },
+      c4_3: { score: null, status: "" }
+    };
+  }
+
+  function showImportAlert(message, isError) {
+    var el = document.getElementById("importAlert");
+    el.textContent = message;
+    el.className = "status-alert show " + (isError ? "err" : "ok");
+  }
+
+  function renderResponseCell(containerId, text, emptyLabel) {
+    var el = document.getElementById(containerId);
+    el.innerHTML = "";
+    if (text && String(text).trim() !== "") {
+      el.textContent = String(text);
+    } else {
+      var badge = document.createElement("span");
+      badge.className = "empty-resp";
+      badge.textContent = emptyLabel || "무응답 (미작성)";
+      el.appendChild(badge);
+    }
+  }
+
+  function normalizePayload(rawObj) {
+    if (!rawObj || typeof rawObj !== "object") {
+      throw new Error("유효한 JSON 객체가 아닙니다.");
+    }
+    if (!rawObj.responses || typeof rawObj.responses !== "object") {
+      throw new Error("학생 응답 데이터(responses 키)를 찾을 수 없습니다.");
+    }
+    var student = rawObj.student || {};
+    var responses = rawObj.responses || {};
+    var selfCheck = rawObj.selfCheck || {};
+    var timer = rawObj.timer || {};
+
+    var q1Val = responses.q1 != null ? String(responses.q1).trim() : "";
+    var q2Val = responses.q2 != null ? String(responses.q2).trim() : "";
+
+    return {
+      schemaVersion: rawObj.schemaVersion || "1.0",
+      examTitle: rawObj.examTitle || "고등학교 정보 — 자료형 이해 및 프로그래밍 평가",
+      unit: rawObj.unit || "Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형",
+      submittedAt: rawObj.submittedAt || "-",
+      student: {
+        studentId: student.studentId != null ? String(student.studentId).trim() : "",
+        studentName: student.studentName != null ? String(student.studentName).trim() : ""
+      },
+      timer: {
+        usedTimer: Boolean(timer.usedTimer),
+        elapsedSeconds: typeof timer.elapsedSeconds === "number" ? timer.elapsedSeconds : 0,
+        timeExpired: Boolean(timer.timeExpired)
+      },
+      responses: {
+        q1: q1Val,
+        q1Label: responses.q1Label || Q1_LABELS[q1Val] || "",
+        q2: q2Val,
+        q2Label: responses.q2Label || Q2_LABELS[q2Val] || "",
+        q3_1: responses.q3_1 != null ? String(responses.q3_1) : "",
+        q3_2: responses.q3_2 != null ? String(responses.q3_2) : "",
+        q4_1: responses.q4_1 != null ? String(responses.q4_1) : "",
+        q4_2: responses.q4_2 != null ? String(responses.q4_2) : ""
+      },
+      selfCheck: {
+        c1: Boolean(selfCheck.c1),
+        c2: Boolean(selfCheck.c2),
+        c3: Boolean(selfCheck.c3),
+        c4: Boolean(selfCheck.c4),
+        c5: Boolean(selfCheck.c5)
+      }
+    };
+  }
+
+  function displayStudentPayload(payload, inboxNumber) {
+    currentPayload = payload;
+    currentInboxNumber = inboxNumber || null;
+    var sid = payload.student.studentId || "(학번 미입력)";
+    var sname = payload.student.studentName || "(이름 미입력)";
+    document.getElementById("viewStudentId").textContent = sid;
+    document.getElementById("viewStudentName").textContent = sname;
+    document.getElementById("viewSubmittedAt").textContent = payload.submittedAt || "-";
+
+    if (payload.timer.usedTimer) {
+      var m = Math.floor(payload.timer.elapsedSeconds / 60);
+      var s = payload.timer.elapsedSeconds % 60;
+      document.getElementById("viewTimerInfo").textContent =
+        m + "분 " + s + "초 경과" + (payload.timer.timeExpired ? " (제한시간 종료)" : "");
+    } else {
+      document.getElementById("viewTimerInfo").textContent = "타이머 미사용";
+    }
+
+    document.getElementById("loadedStateBadge").textContent = sid + " " + sname + " 응답 표시 중";
+    document.getElementById("loadedStateBadge").style.color = "var(--primary)";
+
+    renderResponseCell("viewQ1", payload.responses.q1Label, "무응답 (미선택)");
+    renderResponseCell("viewQ2", payload.responses.q2Label, "무응답 (미선택)");
+    renderResponseCell("viewQ3_1", payload.responses.q3_1, "무응답 (빈칸)");
+    renderResponseCell("viewQ3_2", payload.responses.q3_2, "무응답 (빈칸)");
+    renderResponseCell("viewQ4_1", payload.responses.q4_1, "무응답 (빈칸)");
+    renderResponseCell("viewQ4_2", payload.responses.q4_2, "무응답 (빈칸)");
+
+    var len3 = payload.responses.q3_1.length;
+    var len4 = payload.responses.q4_2.length;
+    document.getElementById("viewQ3CharMeta").textContent =
+      "오류 원인 글자 수: " + len3 + "자" + (len3 > 300 ? " (권장 300자 초과)" : "");
+    document.getElementById("viewQ4CharMeta").textContent =
+      "이유 서술 글자 수: " + len4 + "자" + (len4 > 600 ? " (권장 600자 초과)" : "");
+
+    var scKeys = ["c1", "c2", "c3", "c4", "c5"];
+    var scChecked = 0;
+    for (var i = 0; i < scKeys.length; i++) {
+      var flag = payload.selfCheck[scKeys[i]];
+      if (flag) scChecked += 1;
+      var badge = document.getElementById("viewSc" + (i + 1));
+      badge.textContent = flag ? "점검함" : "미체크";
+      badge.className = "sc-badge " + (flag ? "yes" : "no");
+    }
+    document.getElementById("viewScSummary").textContent = scChecked + " / 5 체크";
+
+    /* 수동 채점 원칙: 새로운 학생 응답을 불러올 때 기존 점수 선택을 초기화하고 교사가 직접 누르도록 함 */
+    resetGradingOnly();
+  }
+
+  function clearStudentResponse() {
+    currentPayload = null;
+    currentInboxNumber = null;
+    var badge = document.getElementById("loadedStateBadge");
+    badge.textContent = "불러온 응답 없음";
+    badge.style.color = "var(--text-muted)";
+
+    ["viewStudentId", "viewStudentName", "viewSubmittedAt", "viewTimerInfo"].forEach(function (id) {
+      document.getElementById(id).textContent = "-";
+    });
+    ["viewQ1", "viewQ2", "viewQ3_1", "viewQ3_2", "viewQ4_1", "viewQ4_2"].forEach(function (id) {
+      renderResponseCell(id, "", "미불러옴");
+    });
+    document.getElementById("viewQ3CharMeta").textContent = "오류 원인 글자 수: 0자";
+    document.getElementById("viewQ4CharMeta").textContent = "이유 서술 글자 수: 0자";
+    document.getElementById("viewScSummary").textContent = "0 / 5 체크";
+    for (var i = 1; i <= 5; i++) {
+      var check = document.getElementById("viewSc" + i);
+      check.textContent = "미체크";
+      check.className = "sc-badge no";
+    }
+    resetGradingOnly();
+  }
+
+  function resetGradingOnly() {
+    gradingState = createEmptyGradingState();
+    var allBtns = document.querySelectorAll(".score-btn");
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove("selected-full", "selected-partial", "selected-zero");
+    }
+    for (var j = 0; j < CRITERIA_META.length; j++) {
+      var key = CRITERIA_META[j].key;
+      document.getElementById("card_" + key).classList.remove("scored");
+      var b = document.getElementById("badge_" + key);
+      b.textContent = "미채점";
+      b.classList.remove("active");
+      document.getElementById("comment_" + key).value = "";
+    }
+    document.getElementById("overallFeedback").value = "";
+    recalculateTotals();
+  }
+
+  function recalculateTotals() {
+    var mcSum = 0;
+    var essaySum = 0;
+    var completedCount = 0;
+
+    for (var i = 0; i < CRITERIA_META.length; i++) {
+      var meta = CRITERIA_META[i];
+      var st = gradingState[meta.key];
+      if (st.score !== null) {
+        completedCount += 1;
+        if (meta.group === "mc") {
+          mcSum += st.score;
+        } else {
+          essaySum += st.score;
+        }
+      }
+    }
+
+    var total = mcSum + essaySum;
+    document.getElementById("mcSubtotal").textContent = String(mcSum);
+    document.getElementById("essaySubtotal").textContent = String(essaySum);
+    document.getElementById("mcGroupLabelScore").textContent = String(mcSum);
+    document.getElementById("essayGroupLabelScore").textContent = String(essaySum);
+    document.getElementById("grandTotal").textContent = String(total);
+
+    var progBadge = document.getElementById("gradingProgressBadge");
+    progBadge.textContent = "채점 진행: " + completedCount + " / 7 요소";
+    progBadge.classList.toggle("complete", completedCount === 7);
+
+    return {
+      mcSum: mcSum,
+      essaySum: essaySum,
+      total: total,
+      completedCount: completedCount
+    };
+  }
+
+  function loadStudentResponse(rawPayload, sourceLabel, inboxNumber) {
+    var payload = normalizePayload(rawPayload);
+    displayStudentPayload(payload, inboxNumber);
+    showImportAlert(
+      "✅ [" + sourceLabel + "] " +
+      (payload.student.studentId || "학번미입력") + " " +
+      (payload.student.studentName || "이름미입력") +
+      " 학생의 응답을 불러왔습니다. 우측 패널에서 수동 채점을 진행해 주세요.",
+      false
+    );
+  }
+
+  function startLiveInbox() {
+    var submissions = new Map();
+    var lastNumber = 0;
+    var supportsDelete = false;
+    var deleting = false;
+    var select = document.getElementById("inboxSelect");
+    var loadButton = document.getElementById("loadInboxBtn");
+    var deleteButton = document.getElementById("deleteInboxBtn");
+    var status = document.getElementById("inboxStatus");
+    document.getElementById("inboxActions").hidden = false;
+    status.textContent = "제출함에 연결 중…";
+
+    function updateButtons() {
+      var hasSelection = submissions.has(Number(select.value));
+      loadButton.disabled = !hasSelection;
+      deleteButton.disabled = !supportsDelete || !hasSelection || deleting;
+    }
+
+    function inboxCountMessage() {
+      var hint = supportsDelete ? "자동 갱신 중" : "삭제 기능을 사용하려면 서버를 다시 시작하세요.";
+      return "받은 응답 " + submissions.size + "건 · " + hint;
+    }
+
+    function removeSubmission(number) {
+      if (!submissions.delete(number)) return;
+      if (Number(select.value) === number) select.value = "";
+      select.querySelector('option[value="' + number + '"]').remove();
+      if (currentInboxNumber === number) {
+        clearStudentResponse();
+        showImportAlert("접수 번호 " + number + " 응답이 제출함에서 삭제되었습니다.", false);
+      }
+    }
+
+    select.addEventListener("change", updateButtons);
+
+    loadButton.addEventListener("click", function () {
+      var submission = submissions.get(Number(select.value));
+      if (!submission) return;
+      var hasGrading = document.getElementById("overallFeedback").value.trim() || CRITERIA_META.some(function (item) {
+        return gradingState[item.key].score !== null || document.getElementById("comment_" + item.key).value.trim();
+      });
+      if (hasGrading && !window.confirm("다른 응답을 불러오면 현재 화면의 점수와 코멘트가 초기화됩니다. 계속할까요?")) return;
+      loadStudentResponse(submission.payload, "접수 번호 " + submission.number, submission.number);
+    });
+
+    deleteButton.addEventListener("click", async function () {
+      var number = Number(select.value);
+      if (deleteButton.disabled || !submissions.has(number)) return;
+      var warning = "선택한 응답을 서버에서 삭제할까요? 삭제한 응답은 복구할 수 없습니다.\n\n" + select.selectedOptions[0].textContent;
+      if (currentInboxNumber === number) warning += "\n\n이 응답의 현재 채점 화면도 초기화됩니다.";
+      if (!window.confirm(warning)) return;
+
+      deleting = true;
+      updateButtons();
+      var controller = new AbortController();
+      var timeoutId = window.setTimeout(function () { controller.abort(); }, 12000);
+      try {
+        var response = await fetch("/api/submissions/" + number, { method: "DELETE", signal: controller.signal });
+        if (response.status !== 204) throw new Error("Delete failed");
+        removeSubmission(number);
+        status.textContent = inboxCountMessage();
+        showImportAlert("접수 번호 " + number + " 응답이 제출함에서 삭제되었습니다.", false);
+      } catch (err) {
+        showImportAlert("삭제 완료를 확인할 수 없습니다. 서버 연결과 제출함 목록을 확인해 주세요.", true);
+      } finally {
+        window.clearTimeout(timeoutId);
+        deleting = false;
+        updateButtons();
+      }
+    });
+
+    async function refreshInbox() {
+      var nextRefresh = 2000;
+      var controller = new AbortController();
+      var timeoutId = window.setTimeout(function () { controller.abort(); }, 10000);
+      var message;
+      try {
+        var response = await fetch("/api/submissions?after=" + lastNumber, {
+          headers: { "X-Inbox-Include-Deleted": "1" },
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Inbox unavailable");
+        var result = await response.json();
+        supportsDelete = !Array.isArray(result);
+        var batch = supportsDelete ? result.submissions : result;
+        if (supportsDelete) result.deleted.forEach(removeSubmission);
+        for (var entry of batch) {
+          var student = entry.payload.student;
+          var label = "#" + entry.number + " · " + (student.studentId || "학번 미입력") + " " +
+            (student.studentName || "이름 미입력") + " · " + new Date(entry.receivedAt).toLocaleString("ko-KR");
+          select.add(new Option(label, String(entry.number)), 1);
+          submissions.set(entry.number, entry);
+          lastNumber = entry.number;
+        }
+        if (batch.length === 50) nextRefresh = 0;
+        updateButtons();
+        message = inboxCountMessage();
+      } catch (err) {
+        message = "제출함 연결을 확인하는 중입니다. 응답 목록은 연결이 복구되면 자동으로 갱신됩니다.";
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+      if (status.textContent !== message) status.textContent = message;
+      window.setTimeout(refreshInbox, nextRefresh);
+    }
+
+    refreshInbox();
+  }
+
+  function checkUnscoredBeforeAction(actionName) {
+    var sums = recalculateTotals();
+    if (sums.completedCount < 7) {
+      var unscored = 7 - sums.completedCount;
+      return window.confirm(
+        "아직 점수를 선택하지 않은 채점 요소가 " + unscored + "개 있습니다.\n미채점 항목을 0점(미확정)으로 두고 " + actionName + "을(를) 진행할까요?"
+      );
+    }
+    return true;
+  }
+
+  function collectCurrentResultRecord() {
+    var sums = recalculateTotals();
+    var sid = currentPayload && currentPayload.student.studentId ? currentPayload.student.studentId : "학번미입력";
+    var sname = currentPayload && currentPayload.student.studentName ? currentPayload.student.studentName : "이름미입력";
+    var subAt = currentPayload ? currentPayload.submittedAt : "-";
+
+    var criteriaDetails = [];
+    for (var i = 0; i < CRITERIA_META.length; i++) {
+      var m = CRITERIA_META[i];
+      var st = gradingState[m.key];
+      criteriaDetails.push({
+        key: m.key,
+        label: m.label,
+        max: m.max,
+        score: st.score !== null ? st.score : 0,
+        status: st.status || "미채점(0점)",
+        comment: document.getElementById("comment_" + m.key).value.trim()
+      });
+    }
+
+    return {
+      studentId: sid,
+      studentName: sname,
+      submittedAt: subAt,
+      mcSum: sums.mcSum,
+      essaySum: sums.essaySum,
+      total: sums.total,
+      criteria: criteriaDetails,
+      overallFeedback: document.getElementById("overallFeedback").value.trim(),
+      responses: currentPayload ? currentPayload.responses : {
+        q1Label: "", q2Label: "", q3_1: "", q3_2: "", q4_1: "", q4_2: ""
+      }
+    };
+  }
+
+  function sanitizeFilenamePart(str, fallback) {
+    var cleaned = (str || "").trim().replace(/[\\/:*?"<>|\s]+/g, "_");
+    return cleaned || fallback;
+  }
+
+  function triggerDownload(content, filename, mimeType) {
+    var blob = new Blob([content], { type: mimeType });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function buildTxtReport(rec) {
+    var lines = [];
+    lines.push("============================================================");
+    lines.push("고등학교 정보 — 자료형 이해 및 프로그래밍 평가 채점 결과표");
+    lines.push("단원: Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형 [12정03-04]");
+    lines.push("============================================================");
+    lines.push("학번: " + rec.studentId + "    이름: " + rec.studentName);
+    lines.push("응답 정리 시각: " + rec.submittedAt);
+    lines.push("------------------------------------------------------------");
+    lines.push("[득점 요약] 총점: " + rec.total + " / 10점 (객관식 " + rec.mcSum + "/3점, 서술형 " + rec.essaySum + "/7점)");
+    lines.push("------------------------------------------------------------");
+    lines.push("[요소별 채점 내역]");
+    for (var i = 0; i < rec.criteria.length; i++) {
+      var c = rec.criteria[i];
+      var line = " - " + c.label + " (" + c.max + "점): " + c.status;
+      if (c.comment) {
+        line += " | 코멘트: " + c.comment;
+      }
+      lines.push(line);
+    }
+    lines.push("------------------------------------------------------------");
+    lines.push("[개별 종합 피드백]");
+    lines.push(rec.overallFeedback || "(작성된 종합 피드백 없음)");
+    lines.push("------------------------------------------------------------");
+    lines.push("[학생 제출 답안 요약]");
+    lines.push("• 문항 1: " + (rec.responses.q1Label || "(무응답)"));
+    lines.push("• 문항 2: " + (rec.responses.q2Label || "(무응답)"));
+    lines.push("• 문항 3-(1) 오류 원인:\n" + (rec.responses.q3_1 || "(무응답)"));
+    lines.push("• 문항 3-(2) 수정 코드:\n" + (rec.responses.q3_2 || "(무응답)"));
+    lines.push("• 문항 4-(1) 프로그램 코드:\n" + (rec.responses.q4_1 || "(무응답)"));
+    lines.push("• 문항 4-(2) 자료형 선택 근거:\n" + (rec.responses.q4_2 || "(무응답)"));
+    lines.push("============================================================");
+    return lines.join("\r\n");
+  }
+
+  function csvEscape(val) {
+    var s = val == null ? "" : String(val);
+    if (typeof val === "string" && /^\s*[=+@-]/.test(s)) {
+      s = "'" + s;
+    }
+    if (s.indexOf('"') !== -1 || s.indexOf(",") !== -1 || s.indexOf("\n") !== -1 || s.indexOf("\r") !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function buildCsvFromRecords(records) {
+    var headers = [
+      "학번", "이름", "제출시각",
+      "1-1점수", "1-1판정", "1-1코멘트",
+      "2-1점수", "2-1판정", "2-1코멘트",
+      "3-1점수", "3-1판정", "3-1코멘트",
+      "3-2점수", "3-2판정", "3-2코멘트",
+      "4-1점수", "4-1판정", "4-1코멘트",
+      "4-2점수", "4-2판정", "4-2코멘트",
+      "4-3점수", "4-3판정", "4-3코멘트",
+      "객관식소계(3)", "서술형소계(7)", "총점(10)", "종합피드백"
+    ];
+    var rows = [headers.map(csvEscape).join(",")];
+
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      var cols = [r.studentId, r.studentName, r.submittedAt];
+      for (var j = 0; j < r.criteria.length; j++) {
+        cols.push(r.criteria[j].score);
+        cols.push(r.criteria[j].status);
+        cols.push(r.criteria[j].comment);
+      }
+      cols.push(r.mcSum, r.essaySum, r.total, r.overallFeedback);
+      rows.push(cols.map(csvEscape).join(","));
+    }
+
+    return "\uFEFF" + rows.join("\r\n");
+  }
+
+  function populatePrintReport(rec) {
+    document.getElementById("prtStudentId").textContent = rec.studentId;
+    document.getElementById("prtStudentName").textContent = rec.studentName;
+    document.getElementById("prtMcScore").textContent = rec.mcSum + " / 3점";
+    document.getElementById("prtEssayScore").textContent = rec.essaySum + " / 7점";
+    document.getElementById("prtTotalScore").textContent = rec.total + " / 10점";
+
+    var tbody = document.getElementById("prtCriteriaBody");
+    tbody.innerHTML = "";
+    for (var i = 0; i < rec.criteria.length; i++) {
+      var c = rec.criteria[i];
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      td1.textContent = c.label + " (" + c.max + "점)";
+      var td2 = document.createElement("td");
+      td2.textContent = c.status;
+      var td3 = document.createElement("td");
+      td3.textContent = c.comment || "-";
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById("prtOverallFeedback").textContent =
+      rec.overallFeedback || "(작성된 종합 피드백 없음)";
+
+    document.getElementById("prtQ1Q2").textContent =
+      "문항 1: " + (rec.responses.q1Label || "(무응답)") +
+      "  /  문항 2: " + (rec.responses.q2Label || "(무응답)");
+    document.getElementById("prtQ3_1").textContent = rec.responses.q3_1 || "(무응답)";
+    document.getElementById("prtQ3_2").textContent = rec.responses.q3_2 || "(무응답)";
+    document.getElementById("prtQ4_1").textContent = rec.responses.q4_1 || "(무응답)";
+    document.getElementById("prtQ4_2").textContent = rec.responses.q4_2 || "(무응답)";
+  }
+
+  function renderBatchTable() {
+    var tbody = document.getElementById("batchTableBody");
+    document.getElementById("batchCount").textContent = String(batchRecords.length);
+    tbody.innerHTML = "";
+
+    if (batchRecords.length === 0) {
+      var emptyRow = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = 13;
+      td.style.color = "var(--text-muted)";
+      td.textContent = "채점 완료 후 [+ 학급 채점 목록에 추가/갱신]을 누르면 여러 학생의 결과를 한 번에 모아서 CSV로 내려받을 수 있습니다.";
+      emptyRow.appendChild(td);
+      tbody.appendChild(emptyRow);
+      return;
+    }
+
+    for (var i = 0; i < batchRecords.length; i++) {
+      var r = batchRecords[i];
+      var tr = document.createElement("tr");
+      var cells = [
+        r.studentId,
+        r.studentName,
+        r.criteria[0].score,
+        r.criteria[1].score,
+        r.criteria[2].score,
+        r.criteria[3].score,
+        r.criteria[4].score,
+        r.criteria[5].score,
+        r.criteria[6].score,
+        r.mcSum,
+        r.essaySum,
+        r.total,
+        r.overallFeedback ? (r.overallFeedback.length > 28 ? r.overallFeedback.substring(0, 28) + "…" : r.overallFeedback) : "-"
+      ];
+      for (var c = 0; c < cells.length; c++) {
+        var cellEl = document.createElement("td");
+        cellEl.textContent = String(cells[c]);
+        if (c === 11) cellEl.style.fontWeight = "800";
+        tr.appendChild(cellEl);
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  /* 이벤트 바인딩: 점수 선택 버튼 */
+  var btnGroups = document.querySelectorAll(".score-btn-group");
+  for (var g = 0; g < btnGroups.length; g++) {
+    (function (groupEl) {
+      var critKey = groupEl.getAttribute("data-crit");
+      var btns = groupEl.querySelectorAll(".score-btn");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].addEventListener("click", function () {
+          for (var x = 0; x < btns.length; x++) {
+            btns[x].classList.remove("selected-full", "selected-partial", "selected-zero");
+          }
+          var styleType = this.getAttribute("data-style");
+          this.classList.add("selected-" + styleType);
+
+          var numericScore = Number(this.getAttribute("data-score"));
+          var statusLabel = this.getAttribute("data-status");
+          gradingState[critKey] = {
+            score: numericScore,
+            status: statusLabel
+          };
+
+          document.getElementById("card_" + critKey).classList.add("scored");
+          var badge = document.getElementById("badge_" + critKey);
+          badge.textContent = statusLabel;
+          badge.classList.add("active");
+
+          recalculateTotals();
+        });
+      }
+    })(btnGroups[g]);
+  }
+
+  /* 빠른 피드백 문구 삽입 */
+  var chipBtns = document.querySelectorAll(".chip-btn");
+  for (var k = 0; k < chipBtns.length; k++) {
+    chipBtns[k].addEventListener("click", function () {
+      var phrase = this.getAttribute("data-phrase");
+      var fbArea = document.getElementById("overallFeedback");
+      var cur = fbArea.value.trim();
+      fbArea.value = cur ? (cur + " " + phrase) : phrase;
+      fbArea.focus();
+    });
+  }
+
+  /* 응답 불러오기 이벤트 */
+  if (/^https?:$/.test(location.protocol) && /^\/(?:teacher)?$/.test(location.pathname)) {
+    startLiveInbox();
+  }
+
+  /* 내보내기 및 인쇄 */
+  document.getElementById("printResultBtn").addEventListener("click", function () {
+    if (!checkUnscoredBeforeAction("인쇄/PDF 저장")) return;
+    var rec = collectCurrentResultRecord();
+    populatePrintReport(rec);
+    window.print();
+  });
+
+  document.getElementById("downloadTxtBtn").addEventListener("click", function () {
+    if (!checkUnscoredBeforeAction(".txt 다운로드")) return;
+    var rec = collectCurrentResultRecord();
+    var txt = buildTxtReport(rec);
+    var fname =
+      "채점결과_" +
+      sanitizeFilenamePart(rec.studentId, "학번미입력") + "_" +
+      sanitizeFilenamePart(rec.studentName, "이름미입력") + ".txt";
+    triggerDownload(txt, fname, "text/plain;charset=utf-8");
+  });
+
+  document.getElementById("downloadCsvBtn").addEventListener("click", function () {
+    if (!checkUnscoredBeforeAction(".csv 다운로드")) return;
+    var rec = collectCurrentResultRecord();
+    var csv = buildCsvFromRecords([rec]);
+    var fname =
+      "채점결과_" +
+      sanitizeFilenamePart(rec.studentId, "학번미입력") + "_" +
+      sanitizeFilenamePart(rec.studentName, "이름미입력") + ".csv";
+    triggerDownload(csv, fname, "text/csv;charset=utf-8");
+  });
+
+  document.getElementById("saveToBatchBtn").addEventListener("click", function () {
+    if (!checkUnscoredBeforeAction("학급 채점 목록 추가")) return;
+    var rec = collectCurrentResultRecord();
+    var updated = false;
+    for (var i = 0; i < batchRecords.length; i++) {
+      if (batchRecords[i].studentId === rec.studentId && batchRecords[i].studentName === rec.studentName) {
+        batchRecords[i] = rec;
+        updated = true;
+        break;
+      }
+    }
+    if (!updated) {
+      batchRecords.push(rec);
+    }
+    renderBatchTable();
+    showImportAlert(
+      "✅ " + rec.studentId + " " + rec.studentName + " 학생의 채점 결과(" + rec.total + "점)를 학급 누적 목록에 " +
+      (updated ? "갱신" : "추가") + "했습니다.",
+      false
+    );
+  });
+
+  document.getElementById("downloadBatchCsvBtn").addEventListener("click", function () {
+    if (batchRecords.length === 0) {
+      window.alert("학급 누적 채점 목록에 저장된 학생이 없습니다. 채점 후 [+ 학급 채점 목록에 추가/갱신] 버튼을 먼저 눌러 주세요.");
+      return;
+    }
+    var csv = buildCsvFromRecords(batchRecords);
+    triggerDownload(csv, "박성윤_자료형평가_학급누적채점결과.csv", "text/csv;charset=utf-8");
+  });
+
+  document.getElementById("clearBatchBtn").addEventListener("click", function () {
+    if (batchRecords.length === 0) return;
+    if (window.confirm("학급 누적 채점 목록(" + batchRecords.length + "명)을 비울까요?")) {
+      batchRecords = [];
+      renderBatchTable();
+    }
+  });
+})();
+</script>
+</body>
+</html>

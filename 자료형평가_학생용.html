@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고등학교 정보 — 자료형 이해 및 프로그래밍 평가 (학생용)</title>
+<style>
+  :root {
+    --font-scale: 1;
+    --bg-page: #f3f6fb;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-code: #1e293b;
+    --text-code: #f8fafc;
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --warn-text: #92400e;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #b91c1c;
+    --ok-bg: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --ok-text: #065f46;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  html.font-normal { --font-scale: 1; }
+  html.font-large { --font-scale: 1.15; }
+  html.font-xlarge { --font-scale: 1.3; }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+
+  /* 상단 고정 유틸리티 바 */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .top-bar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .bar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bar-label {
+    font-size: calc(13px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .font-btn-group {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .font-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    font-size: calc(13px * var(--font-scale));
+    font-weight: 600;
+    color: var(--text-sub);
+    cursor: pointer;
+    border-right: 1px solid var(--border);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .font-btn:last-child {
+    border-right: none;
+  }
+
+  .font-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .timer-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: calc(14px * var(--font-scale));
+  }
+
+  .timer-box.expired {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+  }
+
+  .timer-display {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 700;
+    font-size: calc(16px * var(--font-scale));
+    min-width: 54px;
+    text-align: center;
+  }
+
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: calc(12.5px * var(--font-scale));
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mini-btn:hover:enabled {
+    background: var(--bg-subtle);
+    border-color: #94a3b8;
+  }
+
+  .mini-btn.danger-outline {
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+    background: #fff;
+  }
+
+  .mini-btn.danger-outline:hover {
+    background: var(--danger-bg);
+  }
+
+  .save-status {
+    font-size: calc(12.5px * var(--font-scale));
+    color: var(--ok-text);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .progress-nav {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 6px 20px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .prog-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: calc(12.5px * var(--font-scale));
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-sub);
+    cursor: pointer;
+  }
+
+  .prog-pill.done {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+
+  /* 메인 컨테이너 */
+  .container {
+    max-width: 1040px;
+    margin: 22px auto 60px;
+    padding: 0 20px;
+  }
+
+  .time-over-banner {
+    display: none;
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    color: var(--warn-text);
+    font-weight: 600;
+  }
+
+  .time-over-banner.show {
+    display: block;
+  }
+
+  .restore-banner {
+    display: none;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: #1e40af;
+    font-size: calc(14px * var(--font-scale));
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .restore-banner.show {
+    display: flex;
+  }
+
+  .timer-start-notice {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--primary-border);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    color: #1e40af;
+    font-weight: 600;
+  }
+
+  .answer-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .answer-fields :disabled,
+  .answer-fields:disabled :is(.choice-label, .check-item),
+  .primary-btn:disabled {
+    cursor: not-allowed;
+  }
+
+  .answer-fields :is(textarea, button):disabled,
+  .primary-btn:disabled {
+    opacity: 0.65;
+  }
+
+  /* 상단 평가 안내 및 인적사항 카드 */
+  .header-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+
+  .curriculum-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: calc(13px * var(--font-scale));
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .exam-title {
+    margin: 0 0 8px;
+    font-size: calc(24px * var(--font-scale));
+    line-height: 1.35;
+    color: var(--text-main);
+  }
+
+  .exam-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    color: var(--text-sub);
+    font-size: calc(14.5px * var(--font-scale));
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .exam-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rule-alert {
+    background: var(--danger-bg);
+    border: 1.5px solid var(--danger-border);
+    color: var(--danger-text);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: calc(14.5px * var(--font-scale));
+    margin-bottom: 20px;
+  }
+
+  .student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-weight: 700;
+    font-size: calc(14.5px * var(--font-scale));
+    color: var(--text-main);
+  }
+
+  .text-input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: calc(16px * var(--font-scale));
+    font-family: inherit;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    color: var(--text-main);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .text-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  /* 문항 카드 */
+  .question-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    scroll-margin-top: 110px;
+  }
+
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--bg-page);
+  }
+
+  .q-num-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: calc(15px * var(--font-scale));
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .q-type {
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .q-score {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: calc(14px * var(--font-scale));
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .q-stem {
+    font-size: calc(16.5px * var(--font-scale));
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: var(--text-main);
+  }
+
+  .inline-code {
+    font-family: Consolas, "D2Coding", "Courier New", monospace;
+    background: #eef2f6;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.94em;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* 코드 블록 */
+  .code-panel {
+    background: var(--bg-code);
+    color: var(--text-code);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    font-family: Consolas, "D2Coding", "Courier New", monospace;
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.65;
+  }
+
+  .code-panel pre {
+    margin: 0;
+    font-family: inherit;
+    white-space: pre;
+  }
+
+  .code-lines {
+    display: table;
+    width: 100%;
+  }
+
+  .code-line {
+    display: table-row;
+  }
+
+  .line-no {
+    display: table-cell;
+    user-select: none;
+    width: 38px;
+    padding-right: 14px;
+    text-align: right;
+    color: #94a3b8;
+    border-right: 1px solid #334155;
+  }
+
+  .line-src {
+    display: table-cell;
+    padding-left: 14px;
+    white-space: pre;
+  }
+
+  /* 제시 자료 카드 */
+  .data-card {
+    background: #f8fafc;
+    border: 1.5px solid #94a3b8;
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .data-card-title {
+    font-weight: 800;
+    font-size: calc(15px * var(--font-scale));
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .data-item {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+  }
+
+  .data-item .d-key {
+    display: block;
+    font-size: calc(13px * var(--font-scale));
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .data-item .d-val {
+    display: block;
+    font-size: calc(15.5px * var(--font-scale));
+    font-weight: 800;
+    color: var(--text-main);
+    margin-top: 2px;
+  }
+
+  /* 조건 상자 */
+  .cond-box {
+    background: var(--bg-subtle);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: calc(14.5px * var(--font-scale));
+    color: var(--text-sub);
+  }
+
+  .cond-title {
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .cond-list {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .cond-list li {
+    margin-bottom: 4px;
+  }
+
+  .cond-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 객관식 선택지 */
+  .choices-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .choice-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: Consolas, "Malgun Gothic", sans-serif;
+    font-size: calc(15.5px * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .answer-fields:enabled .choice-label:hover {
+    border-color: var(--primary);
+    background: #f8fbff;
+  }
+
+  .choice-label.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #1e3a8a;
+  }
+
+  .choice-label input[type="radio"] {
+    width: calc(18px * var(--font-scale));
+    height: calc(18px * var(--font-scale));
+    accent-color: var(--primary);
+    cursor: inherit;
+    flex-shrink: 0;
+  }
+
+  .choice-footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* 서술형·코드 입력 영역 */
+  .sub-answer-block {
+    margin-top: 18px;
+  }
+
+  .sub-answer-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .sub-answer-label {
+    font-weight: 700;
+    font-size: calc(15px * var(--font-scale));
+    color: var(--text-main);
+  }
+
+  .editor-helper {
+    font-size: calc(13px * var(--font-scale));
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prose-textarea,
+  .code-textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: calc(15.5px * var(--font-scale));
+    line-height: 1.65;
+    color: var(--text-main);
+    background: #ffffff;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .prose-textarea {
+    font-family: inherit;
+    min-height: 110px;
+  }
+
+  .code-textarea {
+    font-family: Consolas, "D2Coding", "Courier New", monospace;
+    background: #fcfdff;
+    min-height: 185px;
+    tab-size: 4;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+
+  .prose-textarea:focus,
+  .code-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .prose-textarea.over-limit {
+    border-color: #d97706;
+    background: #fffdf7;
+  }
+
+  .char-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: calc(13px * var(--font-scale));
+  }
+
+  .char-warning {
+    color: var(--warn-text);
+    font-weight: 700;
+    display: none;
+  }
+
+  .char-warning.show {
+    display: inline;
+  }
+
+  .char-counter {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .char-counter.over {
+    color: #b45309;
+    font-weight: 800;
+  }
+
+  /* 루브릭 자기점검 카드 */
+  .selfcheck-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--primary-border);
+    box-shadow: var(--shadow-sm);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+
+  .selfcheck-title {
+    margin: 0 0 6px;
+    font-size: calc(19px * var(--font-scale));
+    color: var(--text-main);
+  }
+
+  .selfcheck-notice {
+    margin: 0 0 16px;
+    font-size: calc(14px * var(--font-scale));
+    color: var(--primary);
+    font-weight: 700;
+    background: var(--primary-soft);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .answer-fields:enabled .check-item:hover {
+    border-color: var(--primary-border);
+    background: #f4f8ff;
+  }
+
+  .check-item.checked {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: calc(19px * var(--font-scale));
+    height: calc(19px * var(--font-scale));
+    margin-top: 3px;
+    accent-color: #059669;
+    cursor: inherit;
+    flex-shrink: 0;
+  }
+
+  /* 하단 제출 버튼 영역 */
+  .submit-bar {
+    text-align: center;
+    margin: 28px 0;
+  }
+
+  .stale-summary-notice {
+    display: none;
+    max-width: 760px;
+    margin: 0 auto 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--warn-bg);
+    border: 1.5px solid var(--warn-border);
+    color: var(--warn-text);
+    font-size: calc(14.5px * var(--font-scale));
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .stale-summary-notice.show {
+    display: block;
+  }
+
+  .primary-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 15px 34px;
+    border-radius: var(--radius-md);
+    font-size: calc(17.5px * var(--font-scale));
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .primary-btn:hover:enabled {
+    background: var(--primary-hover);
+  }
+
+  .primary-btn:active:enabled {
+    transform: translateY(1px);
+  }
+
+  /* 제출 완료 및 회수 요약 영역 */
+  .summary-section {
+    display: none;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+    margin-top: 28px;
+    scroll-margin-top: 90px;
+  }
+
+  .summary-section.show {
+    display: block;
+  }
+
+  .summary-banner {
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+  }
+
+  .summary-banner h2 {
+    margin: 0 0 4px;
+    font-size: calc(20px * var(--font-scale));
+  }
+
+  .summary-banner p {
+    margin: 0;
+    font-size: calc(14.5px * var(--font-scale));
+  }
+
+  .export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .action-btn {
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: calc(15px * var(--font-scale));
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .action-btn.solid {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .action-btn.solid:hover {
+    background: var(--primary-hover);
+  }
+
+  .action-btn:hover:not(.solid):not(:disabled) {
+    background: var(--primary-soft);
+  }
+
+  .action-btn:disabled,
+  .action-btn.solid:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .copy-feedback {
+    display: none;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+    font-weight: 700;
+    font-size: calc(14px * var(--font-scale));
+  }
+
+  .copy-feedback.show {
+    display: block;
+  }
+
+  .summary-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: calc(14.5px * var(--font-scale));
+  }
+
+  .summary-meta-table th,
+  .summary-meta-table td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .summary-meta-table th {
+    background: var(--bg-subtle);
+    width: 18%;
+    font-weight: 700;
+  }
+
+  .summary-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--bg-subtle);
+  }
+
+  .summary-item h4 {
+    margin: 0 0 8px;
+    font-size: calc(15.5px * var(--font-scale));
+    color: var(--text-main);
+  }
+
+  .summary-val {
+    white-space: pre-wrap;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: calc(14.5px * var(--font-scale));
+  }
+
+  .summary-val.mono {
+    font-family: Consolas, "D2Coding", "Courier New", monospace;
+    white-space: pre-wrap;
+  }
+
+  .empty-badge {
+    color: var(--danger-text);
+    font-weight: 700;
+  }
+
+  .raw-json-details {
+    margin-top: 16px;
+    font-size: calc(13.5px * var(--font-scale));
+  }
+
+  .raw-json-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-sub);
+    padding: 6px 0;
+  }
+
+  .raw-json-box {
+    width: 100%;
+    min-height: 110px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #f8fafc;
+    margin-top: 6px;
+  }
+
+  /* 모달 */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(15, 23, 42, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    max-width: 540px;
+    width: 100%;
+    padding: 24px 26px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-card h3 {
+    margin: 0 0 10px;
+    font-size: calc(19px * var(--font-scale));
+    color: var(--text-main);
+  }
+
+  .modal-card p {
+    margin: 0 0 14px;
+    font-size: calc(14.5px * var(--font-scale));
+    color: var(--text-sub);
+  }
+
+  .issue-list {
+    margin: 0 0 18px;
+    padding: 12px 16px 12px 32px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-sm);
+    color: var(--warn-text);
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 600;
+  }
+
+  .issue-list li {
+    margin-bottom: 5px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* 태블릿 가로 및 중소형 화면 대응 */
+  @media (max-width: 820px) {
+    .student-info-grid {
+      grid-template-columns: 1fr;
+    }
+    .header-card,
+    .question-card,
+    .selfcheck-card,
+    .summary-section {
+      padding: 20px 18px;
+    }
+  }
+
+  /* 인쇄 전용 스타일 */
+  @media print {
+    body {
+      background: #ffffff;
+      font-size: 11.5pt;
+    }
+    .top-bar,
+    #submissionNotice,
+    .restore-banner,
+    .time-over-banner,
+    .timer-start-notice,
+    .submit-bar,
+    .export-actions,
+    .raw-json-details,
+    .modal-backdrop,
+    .choice-footer,
+    .mini-btn {
+      display: none !important;
+    }
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .header-card,
+    .question-card,
+    .selfcheck-card,
+    .summary-section {
+      box-shadow: none;
+      border: 1px solid #94a3b8;
+      break-inside: avoid;
+      margin-bottom: 14px;
+      padding: 16px;
+    }
+    .code-panel {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .line-no {
+      color: #475569 !important;
+      border-right-color: #cbd5e1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 유틸리티 바 -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="bar-group">
+        <span class="bar-label">글자 크기</span>
+        <div class="font-btn-group" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="font-btn active" data-size="normal" aria-pressed="true">보통</button>
+          <button type="button" class="font-btn" data-size="large" aria-pressed="false">크게</button>
+          <button type="button" class="font-btn" data-size="xlarge" aria-pressed="false">매우 크게</button>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <div class="timer-box" id="timerBox">
+          <span class="bar-label">평가 타이머(25분)</span>
+          <span class="timer-display" id="timerDisplay">25:00</span>
+          <button type="button" class="mini-btn" id="timerToggleBtn">시작</button>
+          <button type="button" class="mini-btn" id="timerResetBtn">리셋</button>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <span class="save-status" id="saveStatus">자동 임시저장 대기</span>
+        <button type="button" class="mini-btn danger-outline" id="resetAllBtn">입력 초기화</button>
+      </div>
+    </div>
+
+    <nav class="progress-nav" aria-label="문항 이동 및 응답 현황">
+      <span class="bar-label" style="margin-right:4px;">응답 현황:</span>
+      <a href="#infoSection" class="prog-pill" id="pillInfo">학번·이름 미입력</a>
+      <a href="#q1Card" class="prog-pill" id="pillQ1">문항 1 미선택</a>
+      <a href="#q2Card" class="prog-pill" id="pillQ2">문항 2 미선택</a>
+      <a href="#q3Card" class="prog-pill" id="pillQ3">문항 3 미작성</a>
+      <a href="#q4Card" class="prog-pill" id="pillQ4">문항 4 미작성</a>
+      <a href="#selfCheckCard" class="prog-pill" id="pillCheck">자기점검 0/5</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="summary-banner" id="submissionNotice" role="status" tabindex="-1" hidden></div>
+
+    <!-- 임시저장 복원 안내 배너 -->
+    <div class="restore-banner" id="restoreBanner" role="status">
+      <span>이전에 작성 중이던 임시저장 답안을 자동으로 불러왔습니다.</span>
+      <button type="button" class="mini-btn" id="closeRestoreBannerBtn">확인</button>
+    </div>
+
+    <!-- 제한 시간 종료 안내 배너 -->
+    <div class="time-over-banner" id="timeOverBanner" role="alert">
+      ⏰ 제한 시간이 종료되었습니다. 시간 안에 작성한 답안은 화면 하단에서 확인할 수 있습니다.
+    </div>
+
+    <!-- 평가 기본 정보 및 인적사항 -->
+    <section class="header-card" id="infoSection">
+      <span class="curriculum-badge">2022 개정 교육과정 · 고등학교 1학년 정보 [12정03-04]</span>
+      <h1 class="exam-title">고등학교 정보 — 자료형 이해 및 프로그래밍 평가</h1>
+      <div class="exam-meta">
+        <span>📘 단원: Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형</span>
+        <span>⏱ 제한 시간: 25분</span>
+        <span>💯 배점: 총 10점 (객관식 3점 · 서술형 7점)</span>
+      </div>
+      <div class="rule-alert">
+        ⚠️ 응시 안내: 인터넷 검색, 교과서·노트 참고, 파이썬 실행기 사용 불가
+      </div>
+
+      <div class="student-info-grid">
+        <div class="field-group">
+          <label for="studentId">학번</label>
+          <input type="text" id="studentId" class="text-input" placeholder="예: 10101" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label for="studentName">이름</label>
+          <input type="text" id="studentName" class="text-input" placeholder="예: 홍길동" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <p class="timer-start-notice" id="timerStartNotice" role="status">
+      상단 타이머의 [시작] 버튼을 누르면 답안을 작성할 수 있습니다. 제한 시간이 끝나면 제출용 응답이 자동으로 정리됩니다.
+    </p>
+    <fieldset class="answer-fields" id="answerFields" aria-label="답안 및 자기점검" disabled>
+    <!-- 문항 1 -->
+    <section class="question-card" id="q1Card">
+      <div class="q-header">
+        <div class="q-num-wrap">
+          <span class="q-num">문항 1</span>
+          <span class="q-type">객관식</span>
+        </div>
+        <span class="q-score">1점</span>
+      </div>
+
+      <p class="q-stem">
+        다음 파이썬 코드의 각 변수를 <code class="inline-code">print(type(변수))</code>에 넣었을 때, 실행 결과로 <code class="inline-code">&lt;class 'str'&gt;</code>이 출력되는 변수를 모두 고른 것은?
+      </p>
+
+      <div class="code-panel" aria-label="문항 1 제시 코드">
+<pre>a = -15
+b = 3.14
+c = '2026'
+d = True
+e = "False"</pre>
+      </div>
+
+      <div class="cond-box">
+        <span class="cond-title">&lt;조건&gt;</span>
+        <ul class="cond-list">
+          <li>정답 1개를 선택할 것.</li>
+        </ul>
+      </div>
+
+      <div class="choices-list" role="radiogroup" aria-label="문항 1 선택지">
+        <label class="choice-label">
+          <input type="radio" name="q1" value="1" data-label="① a, b">
+          <span>① a, b</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q1" value="2" data-label="② b, d">
+          <span>② b, d</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q1" value="3" data-label="③ c, d">
+          <span>③ c, d</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q1" value="4" data-label="④ c, e">
+          <span>④ c, e</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q1" value="5" data-label="⑤ d, e">
+          <span>⑤ d, e</span>
+        </label>
+      </div>
+      <div class="choice-footer">
+        <button type="button" class="mini-btn" data-clear-radio="q1">선택 해제</button>
+      </div>
+    </section>
+
+    <!-- 문항 2 -->
+    <section class="question-card" id="q2Card">
+      <div class="q-header">
+        <div class="q-num-wrap">
+          <span class="q-num">문항 2</span>
+          <span class="q-type">객관식</span>
+        </div>
+        <span class="q-score">2점</span>
+      </div>
+
+      <p class="q-stem">
+        다음 파이썬 코드를 실행했을 때 출력되는 결과로 옳은 것은?
+      </p>
+
+      <div class="code-panel" aria-label="문항 2 제시 코드">
+<pre>x = 15
+y = 4
+print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
+      </div>
+
+      <div class="cond-box">
+        <span class="cond-title">&lt;조건&gt;</span>
+        <ul class="cond-list">
+          <li>연산자 우선순위와 정수 나눗셈(<code class="inline-code">//</code>), 나머지(<code class="inline-code">%</code>), 실수 나눗셈(<code class="inline-code">/</code>), 비교·논리 연산 결과를 고려하여 정답 1개를 선택할 것.</li>
+        </ul>
+      </div>
+
+      <div class="choices-list" role="radiogroup" aria-label="문항 2 선택지">
+        <label class="choice-label">
+          <input type="radio" name="q2" value="1" data-label="① 3 3 True">
+          <span>① 3 3 True</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q2" value="2" data-label="② 3 3 False">
+          <span>② 3 3 False</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q2" value="3" data-label="③ 3.75 3 False">
+          <span>③ 3.75 3 False</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q2" value="4" data-label="④ 3.75 3 True">
+          <span>④ 3.75 3 True</span>
+        </label>
+        <label class="choice-label">
+          <input type="radio" name="q2" value="5" data-label="⑤ 4 3 False">
+          <span>⑤ 4 3 False</span>
+        </label>
+      </div>
+      <div class="choice-footer">
+        <button type="button" class="mini-btn" data-clear-radio="q2">선택 해제</button>
+      </div>
+    </section>
+
+    <!-- 문항 3 -->
+    <section class="question-card" id="q3Card">
+      <div class="q-header">
+        <div class="q-num-wrap">
+          <span class="q-num">문항 3</span>
+          <span class="q-type">서술형</span>
+        </div>
+        <span class="q-score">3점</span>
+      </div>
+
+      <p class="q-stem">
+        다음은 학교 매점에서 빵 3개와 우유 2개를 구매할 때 총 금액과 2명이 나누어 낼 1인당 금액을 정수로 출력하려고 작성한 파이썬 코드이다. 그러나 이 코드를 실행하면 4번 줄에서 오류가 발생한다. (1) 오류가 발생하는 원인을 자료형의 특성과 관련지어 서술하고, (2) 실행 결과로 <code class="inline-code">'총 금액: 7000'</code>과 <code class="inline-code">'1인당 금액: 3500'</code>이 출력되도록 코드를 수정하여 작성하시오.
+      </p>
+
+      <div class="code-panel" aria-label="문항 3 제시 코드 (줄 번호 포함)">
+        <div class="code-lines">
+          <div class="code-line"><span class="line-no">01</span><span class="line-src">bread = 1500</span></div>
+          <div class="code-line"><span class="line-no">02</span><span class="line-src">milk = '1250'</span></div>
+          <div class="code-line"><span class="line-no">03</span><span class="line-src">people = 2</span></div>
+          <div class="code-line"><span class="line-no">04</span><span class="line-src">total = bread * 3 + milk * 2</span></div>
+          <div class="code-line"><span class="line-no">05</span><span class="line-src">per_person = total / people</span></div>
+          <div class="code-line"><span class="line-no">06</span><span class="line-src">print('총 금액:', total)</span></div>
+          <div class="code-line"><span class="line-no">07</span><span class="line-src">print('1인당 금액:', per_person)</span></div>
+        </div>
+      </div>
+
+      <div class="cond-box">
+        <span class="cond-title">&lt;조건&gt;</span>
+        <ol class="cond-list">
+          <li>(1) 오류 원인은 관련 자료형(정수형 <code class="inline-code">int</code>, 문자열형 <code class="inline-code">str</code>)과 연산 특성을 포함하여 1~2문장으로 서술할 것.</li>
+          <li>(2) 수정한 코드는 파이썬 문법에 맞게 작성하고, 결과값을 직접 입력하지 않고 주어진 변수를 사용해 계산하며, '1인당 금액'이 실수형(<code class="inline-code">3500.0</code>)이 아닌 정수형(<code class="inline-code">3500</code>)으로 출력되도록 할 것.</li>
+        </ol>
+      </div>
+
+      <div class="sub-answer-block">
+        <div class="sub-answer-header">
+          <label class="sub-answer-label" for="q3_1">(1) 오류 발생 원인 서술</label>
+          <span class="editor-helper">최대 300자 권장 (1~2문장)</span>
+        </div>
+        <textarea id="q3_1" class="prose-textarea" rows="4" placeholder="4번 줄에서 오류가 발생하는 원인을 관련 자료형(int, str)과 연산 특성을 포함하여 서술하세요."></textarea>
+        <div class="char-status-row">
+          <span class="char-warning" id="q3_1Warn">권장 최대 글자 수(300자)를 초과했습니다. 핵심 내용을 중심으로 간결하게 정리해 보세요.</span>
+          <span class="char-counter" id="q3_1Count">0 / 300자</span>
+        </div>
+      </div>
+
+      <div class="sub-answer-block">
+        <div class="sub-answer-header">
+          <label class="sub-answer-label" for="q3_2">(2) 수정한 파이썬 코드 작성</label>
+          <div class="editor-helper">
+            <span>Tab 키: 공백 4칸 들여쓰기</span>
+            <button type="button" class="mini-btn" id="loadQ3TemplateBtn">제시 코드 불러오기</button>
+          </div>
+        </div>
+        <textarea id="q3_2" class="code-textarea" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="수정한 전체 파이썬 코드를 작성하세요. (우측 상단 '제시 코드 불러오기'를 누르면 원본 코드를 불러와 수정할 수 있습니다.)"></textarea>
+      </div>
+    </section>
+
+    <!-- 문항 4 -->
+    <section class="question-card" id="q4Card">
+      <div class="q-header">
+        <div class="q-num-wrap">
+          <span class="q-num">문항 4</span>
+          <span class="q-type">서술형</span>
+        </div>
+        <span class="q-score">4점</span>
+      </div>
+
+      <p class="q-stem">
+        학교 축제 부스에서 판매할 음료수의 할인 금액, 최종 매출액, 목표 매출 달성 여부를 계산하여 출력하는 파이썬 프로그램을 작성하려고 한다. &lt;자료&gt;의 데이터를 저장하기에 가장 적합한 자료형과 변수명을 정하여 (1) 파이썬 프로그램 코드를 작성하고, (2) 사용한 자료형 중 세 가지 이상을 골라, 각 자료형이 해당 데이터에 적합한 이유를 한 문장씩 서술하시오.
+      </p>
+
+      <div class="data-card" aria-label="문항 4 제시 자료">
+        <div class="data-card-title">&lt;자료&gt; 학교 축제 음료 부스 판매 데이터</div>
+        <div class="data-grid">
+          <div class="data-item">
+            <span class="d-key">음료 이름</span>
+            <span class="d-val">에이드</span>
+          </div>
+          <div class="data-item">
+            <span class="d-key">1잔 가격</span>
+            <span class="d-val">2500원</span>
+          </div>
+          <div class="data-item">
+            <span class="d-key">판매 수량</span>
+            <span class="d-val">16잔</span>
+          </div>
+          <div class="data-item">
+            <span class="d-key">할인율</span>
+            <span class="d-val">15% (0.15)</span>
+          </div>
+          <div class="data-item">
+            <span class="d-key">목표 매출액</span>
+            <span class="d-val">30000원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cond-box">
+        <span class="cond-title">&lt;조건&gt;</span>
+        <ol class="cond-list">
+          <li>파이썬 변수명 작성 규칙을 지켜 5개의 데이터를 변수에 저장할 것.</li>
+          <li>결과값을 직접 입력하지 않고 주어진 변수를 사용해 할인 금액(정수형, <code class="inline-code">6000</code>), 최종 매출액(정수형, <code class="inline-code">34000</code>), 목표 매출 달성 여부(부울형, <code class="inline-code">True</code>)를 연산자로 계산하여 출력할 것. (단, 최종 매출액이 목표 매출액 이상이면 목표를 달성한 것으로 본다.)</li>
+          <li>사용한 자료형(문자열형, 정수형, 실수형, 부울형) 중 세 가지 이상을 골라, 각 자료형이 해당 데이터에 적합한 이유를 한 문장씩 서술할 것.</li>
+        </ol>
+      </div>
+
+      <div class="sub-answer-block">
+        <div class="sub-answer-header">
+          <label class="sub-answer-label" for="q4_1">(1) 파이썬 프로그램 코드 작성</label>
+          <span class="editor-helper">Tab 키: 공백 4칸 들여쓰기</span>
+        </div>
+        <textarea id="q4_1" class="code-textarea" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="5개 데이터의 변수 선언과 할인 금액, 최종 매출액, 목표 매출 달성 여부를 계산·출력하는 파이썬 코드를 작성하세요."></textarea>
+      </div>
+
+      <div class="sub-answer-block">
+        <div class="sub-answer-header">
+          <label class="sub-answer-label" for="q4_2">(2) 자료형 선택 이유 서술 (3가지 이상)</label>
+          <span class="editor-helper">최대 600자 권장 (자료형별 한 문장씩)</span>
+        </div>
+        <textarea id="q4_2" class="prose-textarea" rows="6" placeholder="사용한 자료형 중 세 가지 이상을 골라, 각 자료형이 해당 데이터에 적합한 이유를 한 문장씩 서술하세요."></textarea>
+        <div class="char-status-row">
+          <span class="char-warning" id="q4_2Warn">권장 최대 글자 수(600자)를 초과했습니다. 자료형별 핵심 이유를 한 문장씩 간결하게 정리해 보세요.</span>
+          <span class="char-counter" id="q4_2Count">0 / 600자</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 제출 전 루브릭 자기점검 -->
+    <section class="selfcheck-card" id="selfCheckCard">
+      <h2 class="selfcheck-title">✅ 제출 전 루브릭 자기점검</h2>
+      <p class="selfcheck-notice">
+        ※ 아래 자기점검 체크 여부는 제출 전 스스로 답안 누락을 확인하기 위한 것이며, 평가 점수에는 반영되지 않습니다.
+      </p>
+
+      <div class="check-list">
+        <label class="check-item">
+          <input type="checkbox" id="sc1">
+          <span>1. 문항 3(1)에 관련 자료형 명칭(int, str 등)과 연산 특성을 포함해 1~2문장으로 서술했나요?</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="sc2">
+          <span>2. 문항 3(2)에서 주어진 변수를 사용해 계산하고 1인당 금액이 정수형(3500)으로 출력되도록 수정했나요?</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="sc3">
+          <span>3. 문항 4(1)에서 변수명 작성 규칙을 지켜 5개 데이터를 저장했나요?</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="sc4">
+          <span>4. 문항 4(1)에서 주어진 변수를 사용해 할인 금액(정수형), 최종 매출액(정수형), 목표 달성 여부(이상 비교, 부울형)를 출력했나요?</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="sc5">
+          <span>5. 문항 4(2)에서 사용한 자료형 중 세 가지 이상을 골라 각각 한 문장씩 이유를 서술했나요?</span>
+        </label>
+      </div>
+    </section>
+    </fieldset>
+
+    <!-- 제출용 응답 정리 버튼 -->
+    <div class="submit-bar">
+      <div class="stale-summary-notice" id="staleSummaryNotice" role="status" aria-live="polite">
+        ⚠️ 답안 또는 인적사항이 수정되었습니다. 수정한 내용으로 화면 하단의 버튼을 다시 눌러 주세요.
+      </div>
+      <button type="button" class="primary-btn" id="prepareSubmitBtn" disabled>제출용 응답 정리</button>
+    </div>
+
+    <!-- 제출 완료 및 응답 회수 섹션 -->
+    <section class="summary-section" id="summarySection" aria-live="polite">
+      <div class="summary-banner">
+        <h2 id="summaryTitle">제출용 응답 정리가 완료되었습니다.</h2>
+        <p id="summaryMessage">선생님의 안내에 따라 제출할 수 있도록 응답 파일(.json)을 내려받거나 응답 코드를 복사해 두세요.</p>
+      </div>
+
+      <div class="export-actions">
+        <button type="button" class="action-btn solid" id="retrySubmitBtn" hidden>다시 제출하기</button>
+        <button type="button" class="action-btn solid" id="copyCodeBtn" disabled>응답 코드 복사</button>
+        <button type="button" class="action-btn solid" id="downloadJsonBtn" disabled>응답 파일(.json) 다운로드</button>
+        <button type="button" class="action-btn" id="printSummaryBtn" disabled>인쇄 / PDF 저장</button>
+        <button type="button" class="action-btn" id="backToEditBtn">답안 다시 수정하기</button>
+      </div>
+
+      <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+      <table class="summary-meta-table">
+        <tbody>
+          <tr>
+            <th>학번</th>
+            <td id="sumStudentId"></td>
+            <th>이름</th>
+            <td id="sumStudentName"></td>
+          </tr>
+          <tr>
+            <th>정리 시각</th>
+            <td id="sumSubmittedAt"></td>
+            <th>자기점검 체크</th>
+            <td id="sumSelfCheck"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="summary-item">
+        <h4>문항 1 (객관식 · 1점)</h4>
+        <div class="summary-val" id="sumQ1"></div>
+      </div>
+
+      <div class="summary-item">
+        <h4>문항 2 (객관식 · 2점)</h4>
+        <div class="summary-val" id="sumQ2"></div>
+      </div>
+
+      <div class="summary-item">
+        <h4>문항 3 (1) 오류 원인 서술</h4>
+        <div class="summary-val" id="sumQ3_1"></div>
+        <h4 style="margin-top:12px;">문항 3 (2) 수정한 파이썬 코드</h4>
+        <div class="summary-val mono" id="sumQ3_2"></div>
+      </div>
+
+      <div class="summary-item">
+        <h4>문항 4 (1) 파이썬 프로그램 코드</h4>
+        <div class="summary-val mono" id="sumQ4_1"></div>
+        <h4 style="margin-top:12px;">문항 4 (2) 자료형 선택 이유 서술</h4>
+        <div class="summary-val" id="sumQ4_2"></div>
+      </div>
+
+      <details class="raw-json-details">
+        <summary>응답 코드(JSON) 직접 확인 / 수동 복사</summary>
+        <textarea id="rawJsonOutput" class="raw-json-box" readonly></textarea>
+      </details>
+    </section>
+  </main>
+
+  <!-- 제출 전 점검 확인 모달 -->
+  <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <h3 id="submitModalTitle">제출 전 확인 안내</h3>
+      <p>아직 입력하지 않았거나 확인이 필요한 항목이 있습니다. 돌아가서 보완하거나 현재 응답으로 진행할 수 있습니다.</p>
+      <ul class="issue-list" id="modalIssueList"></ul>
+      <div class="modal-actions">
+        <button type="button" class="action-btn" id="modalGoBackBtn">돌아가서 수정하기</button>
+        <button type="button" class="action-btn solid" id="modalProceedBtn">그대로 제출용 응답 정리</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 id="resetModalTitle">입력 내용을 모두 초기화할까요?</h3>
+      <p>작성한 학번·이름, 문항 1~4의 모든 응답, 자기점검 체크 및 임시저장 데이터가 삭제됩니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="action-btn" id="cancelResetBtn">취소</button>
+        <button type="button" class="action-btn solid" style="background:#b91c1c;border-color:#b91c1c;" id="confirmResetBtn">전체 초기화</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "psy_datatype_eval_student_v1";
+  var onlineSubmission = /^https?:$/.test(location.protocol) && /^\/(?:student)?$/.test(location.pathname);
+  var submissionReceipt = null;
+  var sendingSubmission = false;
+  var EXAM_DURATION_SEC = 25 * 60;
+  var Q3_ORIGINAL_CODE = [
+    "bread = 1500",
+    "milk = '1250'",
+    "people = 2",
+    "total = bread * 3 + milk * 2",
+    "per_person = total / people",
+    "print('총 금액:', total)",
+    "print('1인당 금액:', per_person)"
+  ].join("\n");
+
+  var dom = {
+    studentId: document.getElementById("studentId"),
+    studentName: document.getElementById("studentName"),
+    q3_1: document.getElementById("q3_1"),
+    q3_1Count: document.getElementById("q3_1Count"),
+    q3_1Warn: document.getElementById("q3_1Warn"),
+    q3_2: document.getElementById("q3_2"),
+    q4_1: document.getElementById("q4_1"),
+    q4_2: document.getElementById("q4_2"),
+    q4_2Count: document.getElementById("q4_2Count"),
+    q4_2Warn: document.getElementById("q4_2Warn"),
+    sc1: document.getElementById("sc1"),
+    sc2: document.getElementById("sc2"),
+    sc3: document.getElementById("sc3"),
+    sc4: document.getElementById("sc4"),
+    sc5: document.getElementById("sc5"),
+    saveStatus: document.getElementById("saveStatus"),
+    submissionNotice: document.getElementById("submissionNotice"),
+    restoreBanner: document.getElementById("restoreBanner"),
+    closeRestoreBannerBtn: document.getElementById("closeRestoreBannerBtn"),
+    timeOverBanner: document.getElementById("timeOverBanner"),
+    timerBox: document.getElementById("timerBox"),
+    timerDisplay: document.getElementById("timerDisplay"),
+    timerToggleBtn: document.getElementById("timerToggleBtn"),
+    timerResetBtn: document.getElementById("timerResetBtn"),
+    timerStartNotice: document.getElementById("timerStartNotice"),
+    answerFields: document.getElementById("answerFields"),
+    resetAllBtn: document.getElementById("resetAllBtn"),
+    loadQ3TemplateBtn: document.getElementById("loadQ3TemplateBtn"),
+    staleSummaryNotice: document.getElementById("staleSummaryNotice"),
+    prepareSubmitBtn: document.getElementById("prepareSubmitBtn"),
+    summarySection: document.getElementById("summarySection"),
+    summaryTitle: document.getElementById("summaryTitle"),
+    summaryMessage: document.getElementById("summaryMessage"),
+    retrySubmitBtn: document.getElementById("retrySubmitBtn"),
+    copyCodeBtn: document.getElementById("copyCodeBtn"),
+    downloadJsonBtn: document.getElementById("downloadJsonBtn"),
+    printSummaryBtn: document.getElementById("printSummaryBtn"),
+    backToEditBtn: document.getElementById("backToEditBtn"),
+    copyFeedback: document.getElementById("copyFeedback"),
+    rawJsonOutput: document.getElementById("rawJsonOutput"),
+    submitModal: document.getElementById("submitModal"),
+    modalIssueList: document.getElementById("modalIssueList"),
+    modalGoBackBtn: document.getElementById("modalGoBackBtn"),
+    modalProceedBtn: document.getElementById("modalProceedBtn"),
+    resetModal: document.getElementById("resetModal"),
+    cancelResetBtn: document.getElementById("cancelResetBtn"),
+    confirmResetBtn: document.getElementById("confirmResetBtn"),
+    pillInfo: document.getElementById("pillInfo"),
+    pillQ1: document.getElementById("pillQ1"),
+    pillQ2: document.getElementById("pillQ2"),
+    pillQ3: document.getElementById("pillQ3"),
+    pillQ4: document.getElementById("pillQ4"),
+    pillCheck: document.getElementById("pillCheck")
+  };
+
+  var timerState = {
+    remainingSeconds: EXAM_DURATION_SEC,
+    deadline: null,
+    usedTimer: false,
+    expired: false,
+    intervalId: null
+  };
+
+  var currentFontSize = "normal";
+  var confirmedPayload = null;
+  var latestPayloadJson = "";
+  var confirmedInputSnapshot = "";
+  var hasCreatedSummary = false;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function formatTimestamp(dateObj) {
+    var d = dateObj || new Date();
+    return (
+      d.getFullYear() + "-" +
+      pad2(d.getMonth() + 1) + "-" +
+      pad2(d.getDate()) + " " +
+      pad2(d.getHours()) + ":" +
+      pad2(d.getMinutes()) + ":" +
+      pad2(d.getSeconds())
+    );
+  }
+
+  function formatTimeShort(dateObj) {
+    var d = dateObj || new Date();
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+
+  function getSelectedRadio(name) {
+    var checked = document.querySelector('input[name="' + name + '"]:checked');
+    if (!checked) {
+      return { value: "", label: "" };
+    }
+    return {
+      value: checked.value,
+      label: checked.getAttribute("data-label") || checked.value
+    };
+  }
+
+  function setRadioValue(name, value) {
+    var radios = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = (radios[i].value === value && value !== "");
+    }
+    refreshRadioStyles(name);
+  }
+
+  function refreshRadioStyles(name) {
+    var radios = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < radios.length; i++) {
+      var parentLabel = radios[i].closest(".choice-label");
+      if (parentLabel) {
+        if (radios[i].checked) {
+          parentLabel.classList.add("selected");
+        } else {
+          parentLabel.classList.remove("selected");
+        }
+      }
+    }
+  }
+
+  function refreshCheckboxStyles() {
+    var ids = ["sc1", "sc2", "sc3", "sc4", "sc5"];
+    for (var i = 0; i < ids.length; i++) {
+      var cb = dom[ids[i]];
+      var item = cb.closest(".check-item");
+      if (item) {
+        if (cb.checked) {
+          item.classList.add("checked");
+        } else {
+          item.classList.remove("checked");
+        }
+      }
+    }
+  }
+
+  function applyFontSize(size) {
+    var allowed = ["normal", "large", "xlarge"];
+    if (allowed.indexOf(size) === -1) {
+      size = "normal";
+    }
+    currentFontSize = size;
+    var root = document.documentElement;
+    root.classList.remove("font-normal", "font-large", "font-xlarge");
+    root.classList.add("font-" + size);
+
+    var btns = document.querySelectorAll(".font-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var isTarget = btns[i].getAttribute("data-size") === size;
+      btns[i].classList.toggle("active", isTarget);
+      btns[i].setAttribute("aria-pressed", isTarget ? "true" : "false");
+    }
+  }
+
+  function updateCharCounter(textareaEl, countEl, warnEl, maxChars) {
+    var len = textareaEl.value.length;
+    countEl.textContent = len + " / " + maxChars + "자";
+    var isOver = len > maxChars;
+    countEl.classList.toggle("over", isOver);
+    textareaEl.classList.toggle("over-limit", isOver);
+    warnEl.classList.toggle("show", isOver);
+  }
+
+  function updateProgressPills() {
+    var hasInfo = dom.studentId.value.trim() !== "" && dom.studentName.value.trim() !== "";
+    dom.pillInfo.textContent = hasInfo ? "학번·이름 입력됨" : "학번·이름 미입력";
+    dom.pillInfo.classList.toggle("done", hasInfo);
+
+    var r1 = getSelectedRadio("q1");
+    dom.pillQ1.textContent = r1.value ? ("문항 1: " + r1.label.split(" ")[0]) : "문항 1 미선택";
+    dom.pillQ1.classList.toggle("done", Boolean(r1.value));
+
+    var r2 = getSelectedRadio("q2");
+    dom.pillQ2.textContent = r2.value ? ("문항 2: " + r2.label.split(" ")[0]) : "문항 2 미선택";
+    dom.pillQ2.classList.toggle("done", Boolean(r2.value));
+
+    var q3Done = dom.q3_1.value.trim() !== "" && dom.q3_2.value.trim() !== "";
+    var q3Partial = !q3Done && (dom.q3_1.value.trim() !== "" || dom.q3_2.value.trim() !== "");
+    dom.pillQ3.textContent = q3Done ? "문항 3 작성됨" : (q3Partial ? "문항 3 작성 중" : "문항 3 미작성");
+    dom.pillQ3.classList.toggle("done", q3Done);
+
+    var q4Done = dom.q4_1.value.trim() !== "" && dom.q4_2.value.trim() !== "";
+    var q4Partial = !q4Done && (dom.q4_1.value.trim() !== "" || dom.q4_2.value.trim() !== "");
+    dom.pillQ4.textContent = q4Done ? "문항 4 작성됨" : (q4Partial ? "문항 4 작성 중" : "문항 4 미작성");
+    dom.pillQ4.classList.toggle("done", q4Done);
+
+    var checkedCount =
+      (dom.sc1.checked ? 1 : 0) +
+      (dom.sc2.checked ? 1 : 0) +
+      (dom.sc3.checked ? 1 : 0) +
+      (dom.sc4.checked ? 1 : 0) +
+      (dom.sc5.checked ? 1 : 0);
+    dom.pillCheck.textContent = "자기점검 " + checkedCount + "/5";
+    dom.pillCheck.classList.toggle("done", checkedCount === 5);
+  }
+
+  function renderTimer() {
+    var mins = Math.floor(timerState.remainingSeconds / 60);
+    var secs = timerState.remainingSeconds % 60;
+    dom.timerDisplay.textContent = pad2(mins) + ":" + pad2(secs);
+    dom.timerToggleBtn.textContent = timerState.expired ? "종료" : (timerState.deadline === null ? "시작" : "일시정지");
+    dom.timerBox.classList.toggle("expired", timerState.expired);
+    dom.timeOverBanner.classList.toggle("show", timerState.expired);
+  }
+
+  function renderAnswerAccess() {
+    dom.answerFields.disabled = !timerState.usedTimer || timerState.expired;
+    dom.studentId.disabled = timerState.expired;
+    dom.studentName.disabled = timerState.expired;
+    dom.timerStartNotice.hidden = timerState.usedTimer;
+    dom.prepareSubmitBtn.disabled = dom.answerFields.disabled || sendingSubmission;
+    dom.timerToggleBtn.disabled = timerState.expired || sendingSubmission;
+    dom.timerResetBtn.disabled = timerState.expired || sendingSubmission;
+    dom.backToEditBtn.hidden = timerState.expired;
+  }
+
+  function stopTimerInterval() {
+    if (timerState.intervalId !== null) {
+      clearInterval(timerState.intervalId);
+      timerState.intervalId = null;
+    }
+    timerState.deadline = null;
+  }
+
+  function updateTimer() {
+    if (timerState.deadline === null) return false;
+    timerState.remainingSeconds = Math.max(0, Math.ceil((timerState.deadline - Date.now()) / 1000));
+    if (timerState.remainingSeconds === 0) {
+      timerState.expired = true;
+      dom.submitModal.classList.remove("show");
+      dom.resetModal.classList.remove("show");
+      finalizeSubmissionSummary();
+      return true;
+    }
+    renderTimer();
+    return false;
+  }
+
+  function startTimer(deadline) {
+    timerState.deadline = deadline;
+    updateTimer();
+    if (timerState.deadline !== null) {
+      timerState.intervalId = setInterval(updateTimer, 1000);
+    }
+  }
+
+  function toggleTimer() {
+    updateTimer();
+    if (timerState.expired) return;
+    if (timerState.deadline !== null) {
+      stopTimerInterval();
+      renderTimer();
+      saveDraft();
+      return;
+    }
+    if (timerState.remainingSeconds <= 0) {
+      timerState.remainingSeconds = EXAM_DURATION_SEC;
+    }
+    timerState.usedTimer = true;
+    startTimer(Date.now() + timerState.remainingSeconds * 1000);
+    renderAnswerAccess();
+    saveDraft();
+  }
+
+  function resetTimer() {
+    updateTimer();
+    if (timerState.expired) return;
+    stopTimerInterval();
+    timerState.remainingSeconds = EXAM_DURATION_SEC;
+    timerState.usedTimer = false;
+    dom.submitModal.classList.remove("show");
+    invalidateSubmissionSummary(false);
+    renderTimer();
+    renderAnswerAccess();
+    saveDraft();
+  }
+
+  function collectDraftState() {
+    var r1 = getSelectedRadio("q1");
+    var r2 = getSelectedRadio("q2");
+    return {
+      fontSize: currentFontSize,
+      studentId: dom.studentId.value,
+      studentName: dom.studentName.value,
+      q1: r1.value,
+      q2: r2.value,
+      q3_1: dom.q3_1.value,
+      q3_2: dom.q3_2.value,
+      q4_1: dom.q4_1.value,
+      q4_2: dom.q4_2.value,
+      selfCheck: {
+        c1: dom.sc1.checked,
+        c2: dom.sc2.checked,
+        c3: dom.sc3.checked,
+        c4: dom.sc4.checked,
+        c5: dom.sc5.checked
+      },
+      timer: {
+        remainingSeconds: timerState.remainingSeconds,
+        usedTimer: timerState.usedTimer,
+        expired: timerState.expired,
+        deadline: timerState.deadline
+      },
+      autoSubmission: timerState.expired && confirmedPayload ? {
+        id: submissionReceipt ? submissionReceipt.id : null,
+        payload: confirmedPayload
+      } : null,
+      savedAt: formatTimestamp(new Date())
+    };
+  }
+
+  function saveDraft() {
+    try {
+      var draft = collectDraftState();
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      dom.saveStatus.textContent = "자동 저장됨 " + formatTimeShort(new Date());
+    } catch (e) {
+      dom.saveStatus.textContent = "임시저장 제한 환경";
+    }
+  }
+
+  function hasMeaningfulDraft(data) {
+    if (!data) return false;
+    return Boolean(
+      (data.studentId && data.studentId.trim()) ||
+      (data.studentName && data.studentName.trim()) ||
+      data.q1 ||
+      data.q2 ||
+      (data.q3_1 && data.q3_1.trim()) ||
+      (data.q3_2 && data.q3_2.trim()) ||
+      (data.q4_1 && data.q4_1.trim()) ||
+      (data.q4_2 && data.q4_2.trim())
+    );
+  }
+
+  function restoreDraft() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        refreshAllUI();
+        return;
+      }
+      var data = JSON.parse(raw);
+      if (data.fontSize) {
+        applyFontSize(data.fontSize);
+      }
+      dom.studentId.value = data.studentId || "";
+      dom.studentName.value = data.studentName || "";
+      setRadioValue("q1", data.q1 || "");
+      setRadioValue("q2", data.q2 || "");
+      dom.q3_1.value = data.q3_1 || "";
+      dom.q3_2.value = data.q3_2 || "";
+      dom.q4_1.value = data.q4_1 || "";
+      dom.q4_2.value = data.q4_2 || "";
+
+      if (data.selfCheck) {
+        dom.sc1.checked = Boolean(data.selfCheck.c1);
+        dom.sc2.checked = Boolean(data.selfCheck.c2);
+        dom.sc3.checked = Boolean(data.selfCheck.c3);
+        dom.sc4.checked = Boolean(data.selfCheck.c4);
+        dom.sc5.checked = Boolean(data.selfCheck.c5);
+      }
+
+      if (data.timer && typeof data.timer.remainingSeconds === "number") {
+        timerState.remainingSeconds = Math.max(0, Math.min(EXAM_DURATION_SEC, data.timer.remainingSeconds));
+        timerState.usedTimer = Boolean(data.timer.usedTimer);
+        // 예전 버전에서 이미 종료된 임시저장 답안은 수동 제출 흐름으로 복원합니다.
+        timerState.expired = timerState.usedTimer && data.timer.deadline === null && Boolean(data.timer.expired);
+      }
+
+      refreshAllUI();
+
+      if (hasMeaningfulDraft(data)) {
+        dom.restoreBanner.classList.add("show");
+        dom.saveStatus.textContent = "임시저장 복원됨";
+      }
+      if (timerState.expired) {
+        finalizeSubmissionSummary(data.autoSubmission);
+      } else if (timerState.usedTimer && data.timer && Number.isFinite(data.timer.deadline)) {
+        startTimer(data.timer.deadline);
+      }
+    } catch (e) {
+      refreshAllUI();
+    }
+  }
+
+  function refreshAllUI() {
+    refreshRadioStyles("q1");
+    refreshRadioStyles("q2");
+    refreshCheckboxStyles();
+    updateCharCounter(dom.q3_1, dom.q3_1Count, dom.q3_1Warn, 300);
+    updateCharCounter(dom.q4_2, dom.q4_2Count, dom.q4_2Warn, 600);
+    updateProgressPills();
+    renderTimer();
+    renderAnswerAccess();
+  }
+
+  function handleCodeTabKey(e) {
+    if (e.key !== "Tab") return;
+    e.preventDefault();
+    var el = e.target;
+    var start = el.selectionStart;
+    var end = el.selectionEnd;
+    var val = el.value;
+    var indent = "    ";
+
+    if (!e.shiftKey) {
+      if (start === end) {
+        el.value = val.substring(0, start) + indent + val.substring(end);
+        el.selectionStart = el.selectionEnd = start + indent.length;
+      } else {
+        var lineStart = val.lastIndexOf("\n", start - 1) + 1;
+        var selectedBlock = val.substring(lineStart, end);
+        var indentedBlock = indent + selectedBlock.replace(/\n/g, "\n" + indent);
+        var addedCount = indentedBlock.length - selectedBlock.length;
+        el.value = val.substring(0, lineStart) + indentedBlock + val.substring(end);
+        el.selectionStart = start + indent.length;
+        el.selectionEnd = end + addedCount;
+      }
+    } else {
+      var lineStartShift = val.lastIndexOf("\n", start - 1) + 1;
+      var block = val.substring(lineStartShift, end);
+      var outdented = block.replace(/^( {1,4}|\t)/gm, "");
+      var diff = block.length - outdented.length;
+      el.value = val.substring(0, lineStartShift) + outdented + val.substring(end);
+      el.selectionStart = Math.max(lineStartShift, start - Math.min(4, diff));
+      el.selectionEnd = end - diff;
+    }
+
+    if (el.value !== val) {
+      handleFormInputChanged();
+    }
+    saveDraft();
+    updateProgressPills();
+  }
+
+  function validateBeforeSubmit() {
+    var issues = [];
+    if (!dom.studentId.value.trim()) {
+      issues.push("학번이 입력되지 않았습니다.");
+    }
+    if (!dom.studentName.value.trim()) {
+      issues.push("이름이 입력되지 않았습니다.");
+    }
+    if (!getSelectedRadio("q1").value) {
+      issues.push("문항 1(객관식)의 선택지가 선택되지 않았습니다.");
+    }
+    if (!getSelectedRadio("q2").value) {
+      issues.push("문항 2(객관식)의 선택지가 선택되지 않았습니다.");
+    }
+    if (!dom.q3_1.value.trim()) {
+      issues.push("문항 3-(1) 오류 발생 원인 서술란이 비어 있습니다.");
+    } else if (dom.q3_1.value.length > 300) {
+      issues.push("문항 3-(1) 서술 분량이 권장 최대 글자 수(300자)를 초과했습니다. (현재 " + dom.q3_1.value.length + "자)");
+    }
+    if (!dom.q3_2.value.trim()) {
+      issues.push("문항 3-(2) 수정 코드 작성란이 비어 있습니다.");
+    }
+    if (!dom.q4_1.value.trim()) {
+      issues.push("문항 4-(1) 파이썬 프로그램 코드 작성란이 비어 있습니다.");
+    }
+    if (!dom.q4_2.value.trim()) {
+      issues.push("문항 4-(2) 자료형 선택 이유 서술란이 비어 있습니다.");
+    } else if (dom.q4_2.value.length > 600) {
+      issues.push("문항 4-(2) 서술 분량이 권장 최대 글자 수(600자)를 초과했습니다. (현재 " + dom.q4_2.value.length + "자)");
+    }
+
+    var uncheckedCount =
+      (!dom.sc1.checked ? 1 : 0) +
+      (!dom.sc2.checked ? 1 : 0) +
+      (!dom.sc3.checked ? 1 : 0) +
+      (!dom.sc4.checked ? 1 : 0) +
+      (!dom.sc5.checked ? 1 : 0);
+    if (uncheckedCount > 0) {
+      issues.push("제출 전 루브릭 자기점검 항목 중 미체크 항목이 " + uncheckedCount + "개 있습니다. (점수에는 미반영)");
+    }
+
+    return issues;
+  }
+
+  function buildSubmissionPayload(submittedAt) {
+    var r1 = getSelectedRadio("q1");
+    var r2 = getSelectedRadio("q2");
+    return {
+      schemaVersion: "1.0",
+      examTitle: "고등학교 정보 — 자료형 이해 및 프로그래밍 평가",
+      unit: "Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형",
+      submittedAt: formatTimestamp(submittedAt),
+      student: {
+        studentId: dom.studentId.value.trim(),
+        studentName: dom.studentName.value.trim()
+      },
+      timer: {
+        usedTimer: timerState.usedTimer,
+        elapsedSeconds: EXAM_DURATION_SEC - timerState.remainingSeconds,
+        timeExpired: timerState.expired
+      },
+      responses: {
+        q1: r1.value,
+        q1Label: r1.label,
+        q2: r2.value,
+        q2Label: r2.label,
+        q3_1: dom.q3_1.value,
+        q3_2: dom.q3_2.value,
+        q4_1: dom.q4_1.value,
+        q4_2: dom.q4_2.value
+      },
+      selfCheck: {
+        c1: dom.sc1.checked,
+        c2: dom.sc2.checked,
+        c3: dom.sc3.checked,
+        c4: dom.sc4.checked,
+        c5: dom.sc5.checked
+      }
+    };
+  }
+
+  function setSummaryField(el, text, emptyMessage) {
+    el.innerHTML = "";
+    if (text && text.trim() !== "") {
+      el.textContent = text;
+    } else {
+      var span = document.createElement("span");
+      span.className = "empty-badge";
+      span.textContent = emptyMessage || "(미입력)";
+      el.appendChild(span);
+    }
+  }
+
+  function captureInputSnapshot() {
+    return JSON.stringify({
+      studentId: dom.studentId.value,
+      studentName: dom.studentName.value,
+      q1: getSelectedRadio("q1").value,
+      q2: getSelectedRadio("q2").value,
+      q3_1: dom.q3_1.value,
+      q3_2: dom.q3_2.value,
+      q4_1: dom.q4_1.value,
+      q4_2: dom.q4_2.value,
+      sc1: dom.sc1.checked,
+      sc2: dom.sc2.checked,
+      sc3: dom.sc3.checked,
+      sc4: dom.sc4.checked,
+      sc5: dom.sc5.checked
+    });
+  }
+
+  function isSummaryCurrent() {
+    return Boolean(
+      confirmedPayload &&
+      latestPayloadJson &&
+      confirmedInputSnapshot &&
+      dom.summarySection.classList.contains("show") &&
+      captureInputSnapshot() === confirmedInputSnapshot
+    );
+  }
+
+  function clearSummaryDisplay() {
+    var summaryIds = [
+      "sumStudentId",
+      "sumStudentName",
+      "sumSubmittedAt",
+      "sumSelfCheck",
+      "sumQ1",
+      "sumQ2",
+      "sumQ3_1",
+      "sumQ3_2",
+      "sumQ4_1",
+      "sumQ4_2"
+    ];
+    for (var i = 0; i < summaryIds.length; i++) {
+      var el = document.getElementById(summaryIds[i]);
+      if (el) {
+        el.textContent = "";
+      }
+    }
+  }
+
+  function setSummaryActionsEnabled(enabled) {
+    dom.copyCodeBtn.disabled = !enabled;
+    dom.downloadJsonBtn.disabled = !enabled;
+    dom.printSummaryBtn.disabled = !enabled;
+  }
+
+  function invalidateSubmissionSummary(showNotice) {
+    var shouldNotify = Boolean(showNotice && (hasCreatedSummary || confirmedPayload || latestPayloadJson));
+    confirmedPayload = null;
+    latestPayloadJson = "";
+    confirmedInputSnapshot = "";
+    submissionReceipt = null;
+    dom.rawJsonOutput.value = "";
+    var detailsEl = dom.rawJsonOutput.closest("details");
+    if (detailsEl) {
+      detailsEl.open = false;
+    }
+    clearSummaryDisplay();
+    setSummaryActionsEnabled(false);
+    dom.copyFeedback.classList.remove("show");
+    dom.summarySection.classList.remove("show");
+    if (shouldNotify) {
+      dom.staleSummaryNotice.classList.add("show");
+    }
+  }
+
+  function handleFormInputChanged() {
+    dom.submissionNotice.hidden = true;
+    if (!hasCreatedSummary) {
+      return;
+    }
+    if (!confirmedPayload || captureInputSnapshot() !== confirmedInputSnapshot) {
+      invalidateSubmissionSummary(true);
+    }
+  }
+
+  function finalizeSubmissionSummary(savedSubmission) {
+    if (!timerState.usedTimer) return;
+    var submittedAt = timerState.expired && timerState.deadline !== null ? new Date(timerState.deadline) : new Date();
+    dom.submissionNotice.hidden = true;
+    stopTimerInterval();
+    renderTimer();
+    renderAnswerAccess();
+
+    var payload = savedSubmission ? savedSubmission.payload : buildSubmissionPayload(submittedAt);
+    confirmedPayload = payload;
+    latestPayloadJson = JSON.stringify(payload, null, 2);
+    confirmedInputSnapshot = captureInputSnapshot();
+    hasCreatedSummary = true;
+
+    setSummaryField(document.getElementById("sumStudentId"), payload.student.studentId, "(학번 미입력)");
+    setSummaryField(document.getElementById("sumStudentName"), payload.student.studentName, "(이름 미입력)");
+    document.getElementById("sumSubmittedAt").textContent = payload.submittedAt;
+
+    var scCount =
+      (payload.selfCheck.c1 ? 1 : 0) +
+      (payload.selfCheck.c2 ? 1 : 0) +
+      (payload.selfCheck.c3 ? 1 : 0) +
+      (payload.selfCheck.c4 ? 1 : 0) +
+      (payload.selfCheck.c5 ? 1 : 0);
+    document.getElementById("sumSelfCheck").textContent = scCount + " / 5개 항목 점검 완료 (점수 미반영)";
+
+    setSummaryField(document.getElementById("sumQ1"), payload.responses.q1Label, "(미선택)");
+    setSummaryField(document.getElementById("sumQ2"), payload.responses.q2Label, "(미선택)");
+    setSummaryField(document.getElementById("sumQ3_1"), payload.responses.q3_1, "(미작성)");
+    setSummaryField(document.getElementById("sumQ3_2"), payload.responses.q3_2, "(미작성)");
+    setSummaryField(document.getElementById("sumQ4_1"), payload.responses.q4_1, "(미작성)");
+    setSummaryField(document.getElementById("sumQ4_2"), payload.responses.q4_2, "(미작성)");
+
+    dom.rawJsonOutput.value = latestPayloadJson;
+    dom.staleSummaryNotice.classList.remove("show");
+    setSummaryActionsEnabled(true);
+    dom.copyFeedback.classList.remove("show");
+    dom.summarySection.classList.add("show");
+    dom.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (onlineSubmission) {
+      var id = savedSubmission && savedSubmission.id;
+      if (!id) {
+        var randomBytes = window.crypto.getRandomValues(new Uint8Array(16));
+        id = Array.from(randomBytes, function (byte) { return byte.toString(16).padStart(2, "0"); }).join("");
+      }
+      submissionReceipt = { id: id };
+    } else {
+      dom.summaryTitle.textContent = timerState.expired ? "제한 시간이 종료되어 제출용 응답이 정리되었습니다." :
+        "제출용 응답 정리가 완료되었습니다.";
+    }
+    saveDraft();
+    if (onlineSubmission) sendSubmission();
+  }
+
+  async function sendSubmission() {
+    var receipt = submissionReceipt;
+    if (!receipt || receipt.deleted || sendingSubmission || !isSummaryCurrent()) return;
+    var automatic = timerState.expired;
+    var sentInputSnapshot = confirmedInputSnapshot;
+    sendingSubmission = true;
+    renderAnswerAccess();
+    dom.resetAllBtn.disabled = true;
+    dom.retrySubmitBtn.hidden = true;
+    dom.summaryTitle.textContent = automatic ? "시간 종료로 응답 자동 제출 중…" : "응답 제출 중…";
+    dom.summaryMessage.textContent = "교사용 화면으로 응답을 보내고 있습니다.";
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () { controller.abort(); }, 12000);
+    var message = "연결을 확인하고 다시 제출해 주세요. 필요하면 아래에서 응답 파일을 내려받거나 코드를 복사할 수 있습니다.";
+    try {
+      var response = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Submission-Id": receipt.id },
+        body: latestPayloadJson,
+        signal: controller.signal
+      });
+      if (response.status === 413) {
+        message = automatic ? "응답이 너무 깁니다. 아래에서 응답 파일을 내려받아 제출해 주세요." :
+          "응답이 너무 깁니다. 답안을 줄여 다시 제출하거나 아래에서 응답 파일을 내려받아 주세요.";
+      }
+      if (response.status === 410) {
+        receipt.deleted = true;
+        if (receipt === submissionReceipt) {
+          dom.summaryTitle.textContent = "교사가 이전 응답을 삭제했습니다.";
+          dom.summaryMessage.textContent = automatic ? "필요하면 아래에서 응답 파일을 내려받아 제출해 주세요." :
+            "다시 보내려면 [답안 다시 수정하기]를 누른 뒤 새로 제출해 주세요.";
+        }
+        return;
+      }
+      if (!response.ok) throw new Error("Submission failed");
+      var result = await response.json();
+      if (!Number.isSafeInteger(result.number) || result.number < 1) throw new Error("Invalid receipt");
+      var shouldReset = captureInputSnapshot() === sentInputSnapshot;
+      if (shouldReset) clearAllInputs();
+      dom.submissionNotice.hidden = false;
+      dom.submissionNotice.textContent = (automatic ? "시간 종료로 자동 제출되었습니다." : "제출이 완료되었습니다.") +
+        " (접수 번호 " + result.number + ") " +
+        (shouldReset ? "입력 내용이 초기화되었습니다." : "제출 중에 수정한 내용은 입력란에 남아 있습니다.");
+      if (shouldReset) {
+        dom.submissionNotice.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    } catch (err) {
+      if (receipt === submissionReceipt) {
+        dom.summaryTitle.textContent = "제출 완료를 확인할 수 없습니다.";
+        dom.summaryMessage.textContent = message;
+        dom.retrySubmitBtn.hidden = false;
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      sendingSubmission = false;
+      renderAnswerAccess();
+      dom.resetAllBtn.disabled = false;
+    }
+  }
+
+  function sanitizeFilenamePart(str, fallback) {
+    var cleaned = (str || "").trim().replace(/[\\/:*?"<>|\s]+/g, "_");
+    return cleaned || fallback;
+  }
+
+  function downloadResponseJson() {
+    if (!isSummaryCurrent()) {
+      invalidateSubmissionSummary(true);
+      dom.prepareSubmitBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+      dom.prepareSubmitBtn.focus();
+      return;
+    }
+    var idPart = sanitizeFilenamePart(confirmedPayload.student.studentId, "학번미입력");
+    var namePart = sanitizeFilenamePart(confirmedPayload.student.studentName, "이름미입력");
+    var fileName = "박성윤_자료형평가_응답_" + idPart + "_" + namePart + ".json";
+
+    var blob = new Blob([latestPayloadJson], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function showCopyFeedback(msg) {
+    dom.copyFeedback.textContent = msg;
+    dom.copyFeedback.classList.add("show");
+  }
+
+  function fallbackCopyText(text) {
+    var tempArea = document.createElement("textarea");
+    tempArea.value = text;
+    tempArea.style.position = "fixed";
+    tempArea.style.left = "-9999px";
+    document.body.appendChild(tempArea);
+    tempArea.focus();
+    tempArea.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(tempArea);
+    return ok;
+  }
+
+  function copyResponseCode() {
+    if (!isSummaryCurrent()) {
+      invalidateSubmissionSummary(true);
+      dom.prepareSubmitBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+      dom.prepareSubmitBtn.focus();
+      return;
+    }
+    var payloadJsonToCopy = latestPayloadJson;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(payloadJsonToCopy).then(function () {
+        showCopyFeedback("✅ 응답 코드(JSON)가 클립보드에 복사되었습니다!");
+      }).catch(function () {
+        if (fallbackCopyText(payloadJsonToCopy)) {
+          showCopyFeedback("✅ 응답 코드(JSON)가 클립보드에 복사되었습니다!");
+        } else {
+          var detailsEl = dom.rawJsonOutput.closest("details");
+          if (detailsEl) detailsEl.open = true;
+          dom.rawJsonOutput.focus();
+          dom.rawJsonOutput.select();
+          showCopyFeedback("클립보드 자동 복사가 제한된 환경입니다. 아래 응답 코드 상자에서 Ctrl+C를 눌러 복사해 주세요.");
+        }
+      });
+    } else {
+      if (fallbackCopyText(payloadJsonToCopy)) {
+        showCopyFeedback("✅ 응답 코드(JSON)가 클립보드에 복사되었습니다!");
+      } else {
+        var detailsEl2 = dom.rawJsonOutput.closest("details");
+        if (detailsEl2) detailsEl2.open = true;
+        dom.rawJsonOutput.focus();
+        dom.rawJsonOutput.select();
+        showCopyFeedback("아래 응답 코드 상자에서 선택된 텍스트를 Ctrl+C로 복사해 주세요.");
+      }
+    }
+  }
+
+  function clearAllInputs() {
+    stopTimerInterval();
+    timerState.remainingSeconds = EXAM_DURATION_SEC;
+    timerState.usedTimer = false;
+    timerState.expired = false;
+
+    dom.studentId.value = "";
+    dom.studentName.value = "";
+    setRadioValue("q1", "");
+    setRadioValue("q2", "");
+    dom.q3_1.value = "";
+    dom.q3_2.value = "";
+    dom.q4_1.value = "";
+    dom.q4_2.value = "";
+    dom.sc1.checked = false;
+    dom.sc2.checked = false;
+    dom.sc3.checked = false;
+    dom.sc4.checked = false;
+    dom.sc5.checked = false;
+
+    hasCreatedSummary = false;
+    invalidateSubmissionSummary(false);
+    dom.submissionNotice.hidden = true;
+    dom.staleSummaryNotice.classList.remove("show");
+    dom.restoreBanner.classList.remove("show");
+
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+
+    refreshAllUI();
+    dom.saveStatus.textContent = "초기화 완료";
+  }
+
+  /* 이벤트 바인딩 */
+  var fontBtns = document.querySelectorAll(".font-btn");
+  for (var i = 0; i < fontBtns.length; i++) {
+    fontBtns[i].addEventListener("click", function () {
+      applyFontSize(this.getAttribute("data-size"));
+      saveDraft();
+    });
+  }
+
+  dom.timerToggleBtn.addEventListener("click", toggleTimer);
+  dom.timerResetBtn.addEventListener("click", resetTimer);
+  document.addEventListener("visibilitychange", updateTimer);
+
+  dom.closeRestoreBannerBtn.addEventListener("click", function () {
+    dom.restoreBanner.classList.remove("show");
+  });
+
+  var textInputs = [dom.studentId, dom.studentName, dom.q3_1, dom.q3_2, dom.q4_1, dom.q4_2];
+  for (var t = 0; t < textInputs.length; t++) {
+    textInputs[t].addEventListener("input", function () {
+      updateCharCounter(dom.q3_1, dom.q3_1Count, dom.q3_1Warn, 300);
+      updateCharCounter(dom.q4_2, dom.q4_2Count, dom.q4_2Warn, 600);
+      updateProgressPills();
+      handleFormInputChanged();
+      saveDraft();
+    });
+    textInputs[t].addEventListener("change", function () {
+      handleFormInputChanged();
+    });
+  }
+
+  dom.q3_2.addEventListener("keydown", handleCodeTabKey);
+  dom.q4_1.addEventListener("keydown", handleCodeTabKey);
+
+  dom.loadQ3TemplateBtn.addEventListener("click", function () {
+    if (dom.q3_2.value.trim() !== "" && dom.q3_2.value !== Q3_ORIGINAL_CODE) {
+      var proceed = window.confirm("현재 작성 중인 문항 3-(2) 코드를 제시된 원본 코드로 덮어쓸까요?");
+      if (!proceed) return;
+    }
+    var prevCode = dom.q3_2.value;
+    dom.q3_2.value = Q3_ORIGINAL_CODE;
+    dom.q3_2.focus();
+    updateProgressPills();
+    if (prevCode !== Q3_ORIGINAL_CODE) {
+      handleFormInputChanged();
+    }
+    saveDraft();
+  });
+
+  var radios = document.querySelectorAll('input[name="q1"], input[name="q2"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener("change", function () {
+      refreshRadioStyles(this.name);
+      updateProgressPills();
+      handleFormInputChanged();
+      saveDraft();
+    });
+  }
+
+  var clearRadioBtns = document.querySelectorAll("[data-clear-radio]");
+  for (var c = 0; c < clearRadioBtns.length; c++) {
+    clearRadioBtns[c].addEventListener("click", function () {
+      var targetName = this.getAttribute("data-clear-radio");
+      var prevVal = getSelectedRadio(targetName).value;
+      setRadioValue(targetName, "");
+      updateProgressPills();
+      if (prevVal !== "") {
+        handleFormInputChanged();
+      }
+      saveDraft();
+    });
+  }
+
+  var checkboxes = [dom.sc1, dom.sc2, dom.sc3, dom.sc4, dom.sc5];
+  for (var k = 0; k < checkboxes.length; k++) {
+    checkboxes[k].addEventListener("change", function () {
+      refreshCheckboxStyles();
+      updateProgressPills();
+      handleFormInputChanged();
+      saveDraft();
+    });
+  }
+
+  if (onlineSubmission) {
+    dom.prepareSubmitBtn.textContent = "제출하기";
+    dom.modalProceedBtn.textContent = "그대로 제출하기";
+    dom.timerStartNotice.textContent = "상단 타이머의 [시작] 버튼을 누르면 답안을 작성할 수 있습니다. 제한 시간이 끝나면 작성한 답안이 자동 제출됩니다.";
+  }
+
+  dom.retrySubmitBtn.addEventListener("click", sendSubmission);
+  dom.prepareSubmitBtn.addEventListener("click", function () {
+    if (updateTimer() || timerState.expired) return;
+    if (onlineSubmission && isSummaryCurrent()) {
+      dom.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      sendSubmission();
+      return;
+    }
+    var issues = validateBeforeSubmit();
+    if (issues.length > 0) {
+      dom.modalIssueList.innerHTML = "";
+      for (var idx = 0; idx < issues.length; idx++) {
+        var li = document.createElement("li");
+        li.textContent = issues[idx];
+        dom.modalIssueList.appendChild(li);
+      }
+      dom.submitModal.classList.add("show");
+    } else {
+      finalizeSubmissionSummary();
+    }
+  });
+
+  dom.modalGoBackBtn.addEventListener("click", function () {
+    dom.submitModal.classList.remove("show");
+  });
+
+  dom.modalProceedBtn.addEventListener("click", function () {
+    dom.submitModal.classList.remove("show");
+    if (updateTimer() || timerState.expired) return;
+    finalizeSubmissionSummary();
+  });
+
+  dom.resetAllBtn.addEventListener("click", function () {
+    dom.resetModal.classList.add("show");
+  });
+
+  dom.cancelResetBtn.addEventListener("click", function () {
+    dom.resetModal.classList.remove("show");
+  });
+
+  dom.confirmResetBtn.addEventListener("click", function () {
+    dom.resetModal.classList.remove("show");
+    if (updateTimer()) return;
+    clearAllInputs();
+  });
+
+  /* 모달 배경 클릭 및 Esc 닫기 */
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      dom.submitModal.classList.remove("show");
+      dom.resetModal.classList.remove("show");
+    }
+  });
+
+  dom.copyCodeBtn.addEventListener("click", copyResponseCode);
+  dom.downloadJsonBtn.addEventListener("click", downloadResponseJson);
+  dom.printSummaryBtn.addEventListener("click", function () {
+    if (!isSummaryCurrent()) {
+      invalidateSubmissionSummary(true);
+      dom.prepareSubmitBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+      dom.prepareSubmitBtn.focus();
+      return;
+    }
+    window.print();
+  });
+  dom.backToEditBtn.addEventListener("click", function () {
+    invalidateSubmissionSummary(false);
+    document.getElementById("infoSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* 초기 복원 실행 */
+  restoreDraft();
+})();
+</script>
+</body>
+</html>
