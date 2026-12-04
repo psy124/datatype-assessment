@@ -161,13 +161,18 @@
     border-color: #94a3b8;
   }
 
+  .mini-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
   .mini-btn.danger-outline {
     color: var(--danger-text);
     border-color: var(--danger-border);
     background: #fff;
   }
 
-  .mini-btn.danger-outline:hover {
+  .mini-btn.danger-outline:hover:enabled {
     background: var(--danger-bg);
   }
 
@@ -272,11 +277,13 @@
 
   .answer-fields :disabled,
   .answer-fields:disabled :is(.choice-label, .check-item),
+  .text-input:disabled,
   .primary-btn:disabled {
     cursor: not-allowed;
   }
 
   .answer-fields :is(textarea, button):disabled,
+  .text-input:disabled,
   .primary-btn:disabled {
     opacity: 0.65;
   }
@@ -1550,7 +1557,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-card">
       <h3 id="resetModalTitle">입력 내용을 모두 초기화할까요?</h3>
-      <p>작성한 학번·이름, 문항 1~4의 모든 응답, 자기점검 체크 및 임시저장 데이터가 삭제됩니다.</p>
+      <p id="resetModalDesc">작성한 학번·이름, 문항 1~4의 모든 응답, 자기점검 체크 및 임시저장 데이터가 삭제됩니다.</p>
       <div class="modal-actions">
         <button type="button" class="action-btn" id="cancelResetBtn">취소</button>
         <button type="button" class="action-btn solid" style="background:#b91c1c;border-color:#b91c1c;" id="confirmResetBtn">전체 초기화</button>
@@ -1623,6 +1630,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     modalGoBackBtn: document.getElementById("modalGoBackBtn"),
     modalProceedBtn: document.getElementById("modalProceedBtn"),
     resetModal: document.getElementById("resetModal"),
+    resetModalDesc: document.getElementById("resetModalDesc"),
     cancelResetBtn: document.getElementById("cancelResetBtn"),
     confirmResetBtn: document.getElementById("confirmResetBtn"),
     pillInfo: document.getElementById("pillInfo"),
@@ -1776,24 +1784,68 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     dom.pillCheck.classList.toggle("done", checkedCount === 5);
   }
 
+  function isTimerRunning() {
+    return timerState.usedTimer && !timerState.expired && timerState.deadline !== null;
+  }
+
+  function isTimerPaused() {
+    return timerState.usedTimer && !timerState.expired && timerState.deadline === null;
+  }
+
+  function isSummaryOpen() {
+    return dom.summarySection.classList.contains("show");
+  }
+
+  function getTimerStartNoticeText() {
+    if (!timerState.usedTimer) {
+      return onlineSubmission
+        ? "상단 타이머의 [시작] 버튼을 누르면 답안을 작성할 수 있습니다. 제한 시간이 끝나면 작성한 답안이 자동 제출됩니다."
+        : "상단 타이머의 [시작] 버튼을 누르면 답안을 작성할 수 있습니다. 제한 시간이 끝나면 제출용 응답이 자동으로 정리됩니다.";
+    }
+    if (isSummaryOpen()) {
+      return "제출 응답이 정리되어 답안 입력이 잠겨 있습니다. 수정하려면 화면 하단의 [답안 다시 수정하기] 버튼을 눌러 주세요.";
+    }
+    return "타이머가 일시정지되어 답안 입력이 잠겨 있습니다. 상단 타이머의 [재개] 버튼을 누르면 답안을 계속 작성할 수 있습니다.";
+  }
+
   function renderTimer() {
     var mins = Math.floor(timerState.remainingSeconds / 60);
     var secs = timerState.remainingSeconds % 60;
     dom.timerDisplay.textContent = pad2(mins) + ":" + pad2(secs);
-    dom.timerToggleBtn.textContent = timerState.expired ? "종료" : (timerState.deadline === null ? "시작" : "일시정지");
+    if (timerState.expired) {
+      dom.timerToggleBtn.textContent = "종료";
+    } else if (timerState.deadline !== null) {
+      dom.timerToggleBtn.textContent = onlineSubmission ? "진행 중" : "일시정지";
+    } else if (timerState.usedTimer) {
+      dom.timerToggleBtn.textContent = isSummaryOpen() ? "대기 중" : "재개";
+    } else {
+      dom.timerToggleBtn.textContent = "시작";
+    }
     dom.timerBox.classList.toggle("expired", timerState.expired);
     dom.timeOverBanner.classList.toggle("show", timerState.expired);
   }
 
   function renderAnswerAccess() {
-    dom.answerFields.disabled = !timerState.usedTimer || timerState.expired;
-    dom.studentId.disabled = timerState.expired;
-    dom.studentName.disabled = timerState.expired;
-    dom.timerStartNotice.hidden = timerState.usedTimer;
+    var running = isTimerRunning();
+    var paused = isTimerPaused();
+    var summaryOpen = isSummaryOpen();
+    dom.answerFields.disabled = !running || sendingSubmission;
+    dom.studentId.disabled = timerState.expired || sendingSubmission || paused;
+    dom.studentName.disabled = timerState.expired || sendingSubmission || paused;
+    dom.timerStartNotice.textContent = getTimerStartNoticeText();
+    dom.timerStartNotice.hidden = timerState.expired || running;
     dom.prepareSubmitBtn.disabled = dom.answerFields.disabled || sendingSubmission;
-    dom.timerToggleBtn.disabled = timerState.expired || sendingSubmission;
-    dom.timerResetBtn.disabled = timerState.expired || sendingSubmission;
+    dom.timerToggleBtn.disabled =
+      timerState.expired ||
+      sendingSubmission ||
+      summaryOpen ||
+      (onlineSubmission && running);
+    dom.timerResetBtn.hidden = onlineSubmission;
+    dom.timerResetBtn.disabled = onlineSubmission || timerState.expired || sendingSubmission;
+    dom.resetAllBtn.disabled = sendingSubmission || (onlineSubmission && timerState.expired);
     dom.backToEditBtn.hidden = timerState.expired;
+    dom.backToEditBtn.disabled = timerState.expired || sendingSubmission;
+    dom.retrySubmitBtn.disabled = sendingSubmission;
   }
 
   function stopTimerInterval() {
@@ -1819,23 +1871,32 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   }
 
   function startTimer(deadline) {
+    stopTimerInterval();
     timerState.deadline = deadline;
-    updateTimer();
-    if (timerState.deadline !== null) {
+    if (!updateTimer() && timerState.deadline !== null) {
       timerState.intervalId = setInterval(updateTimer, 1000);
+      renderAnswerAccess();
     }
   }
 
   function toggleTimer() {
+    if (sendingSubmission) return;
     updateTimer();
-    if (timerState.expired) return;
+    if (timerState.expired || isSummaryOpen()) return;
     if (timerState.deadline !== null) {
+      if (onlineSubmission) return;
       stopTimerInterval();
       renderTimer();
+      renderAnswerAccess();
       saveDraft();
       return;
     }
     if (timerState.remainingSeconds <= 0) {
+      if (timerState.usedTimer) {
+        timerState.expired = true;
+        finalizeSubmissionSummary();
+        return;
+      }
       timerState.remainingSeconds = EXAM_DURATION_SEC;
     }
     timerState.usedTimer = true;
@@ -1845,6 +1906,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   }
 
   function resetTimer() {
+    if (onlineSubmission || sendingSubmission) return;
     updateTimer();
     if (timerState.expired) return;
     stopTimerInterval();
@@ -1978,7 +2040,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   }
 
   function handleCodeTabKey(e) {
-    if (e.key !== "Tab") return;
+    if (e.key !== "Tab" || sendingSubmission || e.target.disabled) return;
     e.preventDefault();
     var el = e.target;
     var start = el.selectionStart;
@@ -2178,6 +2240,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     clearSummaryDisplay();
     setSummaryActionsEnabled(false);
     dom.copyFeedback.classList.remove("show");
+    dom.retrySubmitBtn.hidden = true;
     dom.summarySection.classList.remove("show");
     if (shouldNotify) {
       dom.staleSummaryNotice.classList.add("show");
@@ -2198,9 +2261,8 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     if (!timerState.usedTimer) return;
     var submittedAt = timerState.expired && timerState.deadline !== null ? new Date(timerState.deadline) : new Date();
     dom.submissionNotice.hidden = true;
+    dom.retrySubmitBtn.hidden = true;
     stopTimerInterval();
-    renderTimer();
-    renderAnswerAccess();
 
     var payload = savedSubmission ? savedSubmission.payload : buildSubmissionPayload(submittedAt);
     confirmedPayload = payload;
@@ -2232,7 +2294,6 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     setSummaryActionsEnabled(true);
     dom.copyFeedback.classList.remove("show");
     dom.summarySection.classList.add("show");
-    dom.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
     if (onlineSubmission) {
       var id = savedSubmission && savedSubmission.id;
       if (!id) {
@@ -2244,18 +2305,23 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
       dom.summaryTitle.textContent = timerState.expired ? "제한 시간이 종료되어 제출용 응답이 정리되었습니다." :
         "제출용 응답 정리가 완료되었습니다.";
     }
+    renderTimer();
+    renderAnswerAccess();
+    dom.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
     saveDraft();
     if (onlineSubmission) sendSubmission();
   }
 
   async function sendSubmission() {
     var receipt = submissionReceipt;
-    if (!receipt || receipt.deleted || sendingSubmission || !isSummaryCurrent()) return;
+    if (!receipt || receipt.deleted || receipt.conflict || sendingSubmission || !isSummaryCurrent()) return;
     var automatic = timerState.expired;
     var sentInputSnapshot = confirmedInputSnapshot;
     sendingSubmission = true;
+    dom.submitModal.classList.remove("show");
+    dom.resetModal.classList.remove("show");
+    renderTimer();
     renderAnswerAccess();
-    dom.resetAllBtn.disabled = true;
     dom.retrySubmitBtn.hidden = true;
     dom.summaryTitle.textContent = automatic ? "시간 종료로 응답 자동 제출 중…" : "응답 제출 중…";
     dom.summaryMessage.textContent = "교사용 화면으로 응답을 보내고 있습니다.";
@@ -2282,11 +2348,20 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
         }
         return;
       }
+      if (response.status === 409) {
+        receipt.conflict = true;
+        if (receipt === submissionReceipt) {
+          dom.summaryTitle.textContent = "같은 제출 요청으로 다른 응답이 이미 접수되었습니다.";
+          dom.summaryMessage.textContent = automatic ? "이미 접수된 응답과 내용이 달라 자동 제출을 완료할 수 없습니다. 아래에서 응답 파일을 내려받아 교사에게 확인해 주세요." :
+            "이미 접수된 응답과 충돌했습니다. 다시 보내려면 [답안 다시 수정하기]를 누른 뒤 새로 제출하거나 아래에서 응답 파일을 내려받아 주세요.";
+        }
+        return;
+      }
       if (!response.ok) throw new Error("Submission failed");
       var result = await response.json();
       if (!Number.isSafeInteger(result.number) || result.number < 1) throw new Error("Invalid receipt");
       var shouldReset = captureInputSnapshot() === sentInputSnapshot;
-      if (shouldReset) clearAllInputs();
+      if (shouldReset) clearAllInputs(false);
       dom.submissionNotice.hidden = false;
       dom.submissionNotice.textContent = (automatic ? "시간 종료로 자동 제출되었습니다." : "제출이 완료되었습니다.") +
         " (접수 번호 " + result.number + ") " +
@@ -2304,8 +2379,8 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     } finally {
       window.clearTimeout(timeoutId);
       sendingSubmission = false;
+      renderTimer();
       renderAnswerAccess();
-      dom.resetAllBtn.disabled = false;
     }
   }
 
@@ -2396,11 +2471,13 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     }
   }
 
-  function clearAllInputs() {
-    stopTimerInterval();
-    timerState.remainingSeconds = EXAM_DURATION_SEC;
-    timerState.usedTimer = false;
-    timerState.expired = false;
+  function clearAllInputs(preserveTimer) {
+    if (!preserveTimer) {
+      stopTimerInterval();
+      timerState.remainingSeconds = EXAM_DURATION_SEC;
+      timerState.usedTimer = false;
+      timerState.expired = false;
+    }
 
     dom.studentId.value = "";
     dom.studentName.value = "";
@@ -2422,9 +2499,13 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     dom.staleSummaryNotice.classList.remove("show");
     dom.restoreBanner.classList.remove("show");
 
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {}
+    if (preserveTimer) {
+      saveDraft();
+    } else {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
 
     refreshAllUI();
     dom.saveStatus.textContent = "초기화 완료";
@@ -2465,6 +2546,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   dom.q4_1.addEventListener("keydown", handleCodeTabKey);
 
   dom.loadQ3TemplateBtn.addEventListener("click", function () {
+    if (sendingSubmission || dom.answerFields.disabled) return;
     if (dom.q3_2.value.trim() !== "" && dom.q3_2.value !== Q3_ORIGINAL_CODE) {
       var proceed = window.confirm("현재 작성 중인 문항 3-(2) 코드를 제시된 원본 코드로 덮어쓸까요?");
       if (!proceed) return;
@@ -2492,6 +2574,7 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   var clearRadioBtns = document.querySelectorAll("[data-clear-radio]");
   for (var c = 0; c < clearRadioBtns.length; c++) {
     clearRadioBtns[c].addEventListener("click", function () {
+      if (sendingSubmission || dom.answerFields.disabled) return;
       var targetName = this.getAttribute("data-clear-radio");
       var prevVal = getSelectedRadio(targetName).value;
       setRadioValue(targetName, "");
@@ -2516,12 +2599,11 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
   if (onlineSubmission) {
     dom.prepareSubmitBtn.textContent = "제출하기";
     dom.modalProceedBtn.textContent = "그대로 제출하기";
-    dom.timerStartNotice.textContent = "상단 타이머의 [시작] 버튼을 누르면 답안을 작성할 수 있습니다. 제한 시간이 끝나면 작성한 답안이 자동 제출됩니다.";
   }
 
   dom.retrySubmitBtn.addEventListener("click", sendSubmission);
   dom.prepareSubmitBtn.addEventListener("click", function () {
-    if (updateTimer() || timerState.expired) return;
+    if (sendingSubmission || !isTimerRunning() || updateTimer() || timerState.expired) return;
     if (onlineSubmission && isSummaryCurrent()) {
       dom.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
       sendSubmission();
@@ -2547,11 +2629,15 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
 
   dom.modalProceedBtn.addEventListener("click", function () {
     dom.submitModal.classList.remove("show");
-    if (updateTimer() || timerState.expired) return;
+    if (sendingSubmission || !isTimerRunning() || updateTimer() || timerState.expired) return;
     finalizeSubmissionSummary();
   });
 
   dom.resetAllBtn.addEventListener("click", function () {
+    if (sendingSubmission || (onlineSubmission && timerState.expired)) return;
+    dom.resetModalDesc.textContent = (onlineSubmission && timerState.usedTimer)
+      ? "작성한 학번·이름, 문항 1~4의 모든 응답, 자기점검 체크가 삭제됩니다. 진행 중인 평가 타이머는 초기화되지 않고 계속 유지됩니다."
+      : "작성한 학번·이름, 문항 1~4의 모든 응답, 자기점검 체크 및 임시저장 데이터가 삭제됩니다.";
     dom.resetModal.classList.add("show");
   });
 
@@ -2561,8 +2647,8 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
 
   dom.confirmResetBtn.addEventListener("click", function () {
     dom.resetModal.classList.remove("show");
-    if (updateTimer()) return;
-    clearAllInputs();
+    if (sendingSubmission || updateTimer() || (onlineSubmission && timerState.expired)) return;
+    clearAllInputs(onlineSubmission && timerState.usedTimer);
   });
 
   /* 모달 배경 클릭 및 Esc 닫기 */
@@ -2585,7 +2671,19 @@ print(x // y, x % y, (x / y == 3.75) and (y &gt; 5))</pre>
     window.print();
   });
   dom.backToEditBtn.addEventListener("click", function () {
+    if (sendingSubmission || timerState.expired) return;
     invalidateSubmissionSummary(false);
+    if (timerState.usedTimer && timerState.deadline === null) {
+      if (timerState.remainingSeconds <= 0) {
+        timerState.expired = true;
+        finalizeSubmissionSummary();
+        return;
+      }
+      startTimer(Date.now() + timerState.remainingSeconds * 1000);
+    }
+    renderTimer();
+    renderAnswerAccess();
+    saveDraft();
     document.getElementById("infoSection").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
