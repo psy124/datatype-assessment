@@ -2,7 +2,7 @@
 
 2022 개정 교육과정 고등학교 1학년 정보 `[12정03-04]` 단원(**Ⅲ. 알고리즘과 프로그래밍 – 04. 자료형**) 수업을 위한 로컬 웹 기반 평가 및 교사용 수동 채점·피드백 프로그램입니다.
 
-별도의 외부 패키지 설치 없이 **Python 3 표준 라이브러리**와 단일 HTML 파일만으로 실행되며, 같은 교실 네트워크(Wi-Fi/LAN)에 연결된 학생 기기에서 실시간으로 답안을 제출받고 교사 PC에서 채점·피드백·CSV 내보내기를 할 수 있습니다.
+별도의 외부 패키지 설치 없이 **Python 3 표준 라이브러리** 또는 **Windows 기본 내장 기능(PowerShell/.NET)**과 단일 HTML 파일만으로 실행됩니다. Python이 설치되어 있지 않은 Windows 교실 PC에서도 추가 설치나 `.exe` 파일 없이 바로 실행할 수 있으며, 같은 교실 네트워크(Wi-Fi/LAN)에 연결된 학생 기기에서 실시간으로 답안을 제출받고 교사 PC에서 채점·피드백·CSV 내보내기를 할 수 있습니다.
 
 ---
 
@@ -20,17 +20,21 @@
 
 | 파일명 | 설명 |
 | --- | --- |
-| `start-assessment.cmd` | Windows 원클릭 실행 스크립트 (Python 3 자동 탐색 후 서버 실행 및 교사용 화면 열기) |
-| `assessment_server.py` | 로컬 HTTP 서버 (학생 응답 수신, SQLite 저장, 교사용 실시간 제출함 API 제공) |
+| `start-assessment.cmd` | Windows 원클릭 실행 스크립트 (Python 3 자동 탐색, 미설치 시 Windows 내장 서버로 자동 전환 후 교사용 화면 열기) |
+| `assessment_server.py` | Python 기반 로컬 HTTP 서버 (학생 응답 수신, SQLite 저장, 교사용 실시간 제출함 API 제공) |
+| `assessment_server.ps1` | Python 미설치 Windows PC용 내장 PowerShell/.NET 로컬 HTTP 서버 (동일 API·보안 기능 제공, JSON 저장) |
 | `자료형평가_학생용.html` | 학생 응시 화면 (25분 타이머, 자동 임시저장, 코드 편집 보조, 온라인 제출 및 JSON 저장) |
 | `자료형평가_교사용.html` | 교사용 채점·피드백 화면 (실시간 제출함, 루브릭 수동 채점, 예시 답안 가이드, TXT/CSV/PDF 내보내기) |
-| `assessment_submissions.sqlite3` | 서버 실행 시 자동 생성되는 학생 응답 저장 DB *(Git 추적 제외)* |
+| `assessment_submissions.sqlite3` | Python 서버 실행 시 자동 생성되는 학생 응답 저장 DB *(Git 추적 제외)* |
+| `assessment_submissions.json` | Windows 내장 서버(Python 미설치 모드) 실행 시 자동 생성되는 학생 응답 저장 파일 *(Git 추적 제외)* |
 
 ---
 
 ## 사전 준비 (실행 환경)
 
-- **Python 3** (`sqlite3` 표준 모듈 포함)
+- **실행 환경 (둘 중 하나만 있으면 실행 가능)**
+  - **Windows 10/11 PC**: 별도 설치 불필요 (Python 3이 없으면 Windows 기본 내장 PowerShell/.NET 서버로 자동 실행)
+  - **기타 OS (macOS/Linux 등)**: **Python 3** (`sqlite3` 표준 모듈 포함)
 - **최신 웹 브라우저** (Chrome, Edge 등)
 - **네트워크 환경**: 실시간 제출을 사용하려면 교사 PC와 학생 기기가 **같은 사설 네트워크(동일 Wi-Fi 또는 유선 LAN)**에 연결되어 있어야 합니다.
 
@@ -38,11 +42,12 @@
 
 ## 1. 교사용 서버 실행 방법
 
-### 방법 A: Windows 간편 실행 (권장)
+### 방법 A: Windows 간편 실행 (권장 — Python 미설치 PC 지원)
 1. 프로젝트 폴더에서 `start-assessment.cmd`를 더블클릭합니다.
-2. 서버가 시작되면서 기본 웹 브라우저에 교사용 채점 화면(`http://127.0.0.1:8765/teacher`)이 자동으로 열립니다.
+2. Python 3이 설치되어 있으면 `assessment_server.py`로, **Python이 없으면 Windows 기본 내장 서버(`assessment_server.ps1`)로 자동 실행**되며 기본 웹 브라우저에 교사용 채점 화면(`http://127.0.0.1:8765/teacher`)이 열립니다.
 
 ### 방법 B: 터미널(명령 프롬프트 / PowerShell)에서 직접 실행
+Python이 설치된 환경:
 ```powershell
 python assessment_server.py --open
 ```
@@ -50,11 +55,18 @@ Windows Python 런처를 사용하는 경우:
 ```powershell
 py -3 assessment_server.py --open
 ```
+Python이 없는 Windows 환경에서 내장 서버를 직접 실행하는 경우:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File assessment_server.ps1 --open
+```
 
 #### 실행 옵션
 - `--port <번호>`: 기본 포트(`8765`)가 이미 사용 중일 때 다른 포트(`1`~`65535`) 지정
   ```powershell
   python assessment_server.py --port 8080 --open
+  ```
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File assessment_server.ps1 --port 8080 --open
   ```
 - `--open`: 서버 시작 시 교사용 화면을 기본 브라우저에서 자동으로 열기
 
@@ -135,9 +147,10 @@ py -3 assessment_server.py --open
 
 - **학생 기기에서 주소에 접속되지 않아요.**
   - 교사 PC와 학생 기기가 같은 Wi-Fi/네트워크에 연결되어 있는지 확인하세요.
-  - Windows 방화벽에서 Python의 사설 네트워크 통신이 차단되지 않았는지 확인하세요.
-  - `8765` 포트가 충돌할 경우 `python assessment_server.py --port 8080 --open`처럼 다른 포트로 실행하세요.
-- **`start-assessment.cmd` 실행 시 Python 설치 안내가 나와요.**
-  - [Python 공식 홈페이지](https://www.python.org/downloads/)에서 Python 3를 설치할 때 **"Add Python to PATH"** 옵션을 체크한 뒤 다시 실행해 주세요.
+  - Windows 방화벽에서 Python 또는 Windows PowerShell의 사설 네트워크 통신이 차단되지 않았는지 확인하세요.
+  - `8765` 포트가 충돌할 경우 `start-assessment.cmd --port 8080` 또는 `python assessment_server.py --port 8080 --open`처럼 다른 포트로 실행하세요.
+- **Python이 설치되어 있지 않은 PC에서도 사용할 수 있나요?**
+  - 네. Windows 10/11 PC라면 별도 설치 없이 `start-assessment.cmd`를 더블클릭하면 자동으로 Windows 내장 서버(`assessment_server.ps1`)가 실행됩니다.
+  - 단, Python 모드(`assessment_submissions.sqlite3`)와 Windows 내장 모드(`assessment_submissions.json`)는 서로 다른 저장 파일을 사용합니다.
 - **새 반 수업을 위해 이전 제출 내역을 초기화하고 싶어요.**
-  - 실행 중인 서버를 `Ctrl+C`로 종료한 뒤, 폴더 내 `assessment_submissions.sqlite3` 파일을 다른 곳으로 백업·삭제하고 서버를 다시 실행하면 빈 데이터베이스가 새로 생성됩니다.
+  - 실행 중인 서버를 `Ctrl+C`로 종료한 뒤, 폴더 내 `assessment_submissions.sqlite3` 또는 `assessment_submissions.json` 파일을 다른 곳으로 백업·삭제하고 서버를 다시 실행하면 빈 저장소가 새로 생성됩니다.

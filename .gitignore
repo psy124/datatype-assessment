@@ -1,8 +1,10 @@
-# SQLite submission database (student responses)
+# Submission stores (student responses)
 *.sqlite3
 *.sqlite3-journal
 *.sqlite3-wal
 *.sqlite3-shm
+assessment_submissions.json
+assessment_submissions.json.tmp
 
 # Python cache
 __pycache__/
