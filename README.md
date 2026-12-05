@@ -21,6 +21,7 @@
 | 파일명 | 설명 |
 | --- | --- |
 | `start-assessment.cmd` | Windows 원클릭 실행 스크립트 (Python 3 자동 탐색, 미설치 시 Windows 내장 서버로 자동 전환 후 교사용 화면 열기) |
+| `실행안내.txt` | 메모장으로 바로 열어 볼 수 있는 교사용 간편 실행 안내서 |
 | `assessment_server.py` | Python 기반 로컬 HTTP 서버 (학생 응답 수신, SQLite 저장, 교사용 실시간 제출함 API 제공) |
 | `assessment_server.ps1` | Python 미설치 Windows PC용 내장 PowerShell/.NET 로컬 HTTP 서버 (동일 API·보안 기능 제공, JSON 저장) |
 | `자료형평가_학생용.html` | 학생 응시 화면 (25분 타이머, 자동 임시저장, 코드 편집 보조, 온라인 제출 및 JSON 저장) |
